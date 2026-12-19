@@ -1,0 +1,18 @@
+# Documents du cours, non versionnés
+Fiche_cas_file_ui_ux.pdf
+Interfaces_utilisateurs_et_experience_ui_ux.pdf
+
+# Système
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Éditeurs
+.vscode/
+.idea/
+*.swp
+*~
+
+# Fichiers temporaires
+*.tmp
+~$*

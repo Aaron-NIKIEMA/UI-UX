@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Besoins et exigences passager</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#150d0a);--ink:light-dark(#1d1410,#f4ece6);--mute:light-dark(#5b4a40,#c9b8ad);
+--red:#a3161b;--sun:#fcd116;--sunink:#1d1410;
+--line:light-dark(#e6dcd4,#3a2a22);--panel:light-dark(#faf6f2,#1f1511);--tag:light-dark(#f1e6dc,#2d1f19)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;line-height:1.05;margin:0 0 .5em}
+h1{font-size:clamp(32px,5vw,50px);font-weight:800}
+h2{font-size:clamp(24px,3.2vw,34px);font-weight:800}
+h3{font-size:19px;font-weight:700}
+p{max-width:70ch;margin:.4em 0 .9em}
+a{color:inherit}
+.band{padding-block:clamp(28px,4vw,60px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+.alt{background:var(--panel)}
+.top{background:var(--red);color:#fff}
+.top p{color:#fbe9e7}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.meta span{background:rgba(255,255,255,.14);padding:4px 10px;border-radius:6px;font-size:14px;font-weight:600}
+.lead{font-size:18px}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .scroll{display:flex;gap:4px;padding:8px max(5vw,16px);max-width:1240px;margin:0 auto}
+nav a{flex:none;text-decoration:none;padding:10px 12px;border-radius:6px;font-weight:600;font-size:15px}
+nav a:hover,nav a:focus-visible{background:var(--tag);outline:2px solid var(--red);outline-offset:-2px}
+.scroll{overflow-x:auto}
+.phones{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:18px;margin-top:26px}
+.ph{background:#fff;color:#1d1410;border-radius:22px;padding:12px 10px 16px;box-shadow:0 10px 0 rgba(0,0,0,.18)}
+.ph .scr{border:2px solid #1d1410;border-radius:14px;padding:10px;min-height:214px;display:flex;flex-direction:column;gap:7px}
+.ph b{font-family:Archivo,sans-serif;font-size:15px}
+.ph .btn{margin-top:auto;background:var(--red);color:#fff;border-radius:8px;padding:9px;text-align:center;font-weight:600;font-size:14px}
+.ph .card{border:1.5px solid #cbbdb2;border-radius:8px;padding:6px;display:flex;justify-content:space-between;gap:6px;font-size:13px}
+.ph .card strong{font-size:14px;white-space:nowrap}
+.ph .tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:10px}
+.ph .tags span{background:var(--sun);color:var(--sunink);font-size:13px;font-weight:600;padding:2px 7px;border-radius:5px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:18px}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px}
+.alt .box{background:var(--bg)}
+.box ul{margin:.3em 0 0;padding-left:1.1em}.box li{margin:.3em 0}
+.box p:last-child{margin-bottom:0}
+.src{display:inline-block;font-size:13px;font-weight:600;padding:1px 7px;border-radius:5px;background:var(--tag);white-space:nowrap;margin:1px 0}
+.src.V{background:var(--sun);color:var(--sunink)}
+.key{display:flex;flex-wrap:wrap;gap:14px;margin:8px 0 18px;font-size:15px}
+.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin-top:6px}
+.kpi div{border-top:3px solid var(--red);padding-top:8px;font-size:15px}
+.kpi strong{display:block;font:800 30px Archivo,sans-serif}
+.v{font-weight:600}
+.persona{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:24px;align-items:start}
+@media(max-width:760px){.persona{grid-template-columns:minmax(0,1fr)}}
+.avatar{background:var(--red);color:#fff;border-radius:12px;padding:22px}
+.avatar .ini{width:84px;height:84px;border-radius:50%;background:var(--sun);color:var(--sunink);display:grid;place-items:center;font:800 34px Archivo,sans-serif;margin-bottom:12px}
+.avatar p{color:#fbe9e7;margin:.2em 0}
+.avatar blockquote{margin:14px 0 0;font-weight:600;font-size:17px;color:#fff}
+.emp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px;background:var(--line);border-radius:10px;overflow:hidden;margin-top:18px}
+@media(max-width:600px){.emp{grid-template-columns:minmax(0,1fr)}}
+.emp div{background:var(--bg);padding:14px 16px}
+.emp h3{color:var(--red);font-size:17px}
+.step{display:grid;grid-template-columns:120px minmax(0,1.3fr) minmax(0,1fr) 150px minmax(0,1fr);gap:14px;align-items:start;border-top:1px solid var(--line);padding:12px 0}
+.step.h{font-size:14px;color:var(--mute);font-weight:600;border-top:0;padding-bottom:4px}
+@media(max-width:860px){.step{grid-template-columns:minmax(0,1fr)}.step.h{display:none}}
+.step .t{font-weight:700;font-family:Archivo,sans-serif}
+.step small{display:block;color:var(--mute);font-size:14px;margin-top:3px}
+.emo{display:grid;grid-template-columns:1fr 1fr;height:16px;border-radius:8px;background:var(--tag);overflow:hidden}
+.emo i{display:block;height:100%}
+.emo .n{justify-self:end;background:var(--red)}
+.emo .p{background:var(--ink)}
+.emo+span{font-size:14px;font-weight:600;display:block;margin-top:3px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:10px 8px;border-bottom:1px solid var(--line)}
+th{font-size:14px;color:var(--mute)}
+td.id{font-weight:700;white-space:nowrap}
+.pri{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:30px 0 6px}
+.pri span{font-weight:600;padding:3px 10px;border-radius:6px}
+.M{background:var(--red);color:#fff}.S{background:var(--sun);color:var(--sunink)}.C{background:var(--tag)}.W{background:var(--tag);text-decoration:line-through}
+.next{background:var(--red);color:#fff}
+.next ol{max-width:80ch;padding-left:1.2em}.next li{margin:.5em 0}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+@page{size:A4;margin:13mm 12mm 16mm}
+@media print{
+:root{color-scheme:light}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{font-size:10.5pt;line-height:1.45}
+nav,#copy,#copied{display:none!important}
+.band{padding:7mm 0}
+.top,.next{padding:9mm 8mm;border-radius:8px}
+h1{font-size:27pt}h2{font-size:16.5pt}h3{font-size:12.5pt}
+p{max-width:none}
+.box,.a,.step,tr,.ph,.ins,.kpi div,.emp div,.seg,.script,.q h4,.q .rel{break-inside:avoid}
+h2,h3,h4,.part,.pri,.q h4,.q .rel{break-after:avoid}
+.scroll{overflow:visible}
+.ph{box-shadow:none;border:1.5px solid #1d1410}
+.persona{grid-template-columns:minmax(0,1fr) minmax(0,2fr)}
+.step{grid-template-columns:82px minmax(0,1.35fr) minmax(0,.85fr) 100px minmax(0,1fr);font-size:9.5pt;gap:10px}
+.step.h{display:grid}
+h1,h2,h3,h4{break-inside:avoid}
+.phones{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.ph{padding:8px 7px 10px;border-radius:16px}.ph .scr{min-height:0;padding:7px;gap:5px}
+.ph .card{font-size:7.5pt;padding:4px}.ph .card strong{font-size:8pt;white-space:normal}
+.ph .btn{font-size:8pt;padding:6px}.ph .tags span{font-size:7.5pt}
+.emp,.persona{break-inside:avoid}
+.time{flex-wrap:nowrap}.seg{flex-basis:0;min-height:84px;padding:8px}.seg .m{font-size:19pt}.seg b{font-size:11pt}.seg small{font-size:8pt}
+.figs strong{font-size:22pt}
+}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="band top"><div class="in">
+  <div class="meta"><span>Partie 1 : recherche utilisateur</span><span>Groupe de 3 · passager étudiant</span><span>Ouagadougou</span></div>
+  <h1>Ce que l'étudiant passager doit pouvoir faire, du quartier au campus</h1>
+  <p class="lead">Le cadrage compte 8 besoins, 11 contraintes et 28 exigences : 15 Must, 10 Should et 3 Could, plus 6 écartées pour cette version. Elles se répartissent sur les 4 écrans demandés par la fiche. Chacune s'appuie sur un verbatim, sur la fiche ou sur le cours, et porte un critère de test.</p>
+  <div class="phones" id="phones"></div>
+</div></header>
+
+<nav aria-label="Sections"><div class="scroll">
+  <a href="#cadrage">Cadrage</a><a href="#methode">Méthode</a><a href="#besoins">Besoins</a><a href="#contraintes">Contraintes</a><a href="#personas">Personas</a><a href="#parcours">Parcours</a><a href="#lexique">Lexique</a><a href="#exigences">Exigences</a><a href="#tests">Tests</a><a href="#suite">Suite</a>
+</div></nav>
+
+<section class="band" id="cadrage"><div class="in">
+  <h2>Réserver une place sur une moto qui fait déjà le trajet, sans mauvaise surprise</h2>
+  <div class="grid">
+    <div class="box"><h3>Problème</h3><p>Chaque matin, des étudiants sans moto attendent un bus plein ou paient un taxi trop cher, alors que des motos font le même trajet avec une place libre. Comme le dit P2 : <span class="v">« J'ai payé le prix de deux jours de nourriture. »</span> <span class="src V">V08</span> Et la peur de monter avec un inconnu bloque la rencontre.</p></div>
+    <div class="box"><h3>Objectif</h3><p>L'étudiant réserve une place auprès d'un conducteur qui fait déjà son trajet. Avant de s'engager, il sait qui vient, où, quand et pour combien.</p></div>
+    <div class="box"><h3>Périmètre</h3><p>Un seul parcours en 4 écrans : chercher, résultats, confirmation et rappel, problème. Il comprend aussi les états chargement, aucun résultat, hors connexion et erreur. Le profil conducteur est traité par le groupe de 4.</p></div>
+  </div>
+  <div class="grid" style="margin-top:18px">
+    <div class="box"><h3>Besoins des utilisateurs (désirabilité)</h3><p>Arriver à l'heure, payer un prix connu d'avance, faire confiance au conducteur et rassurer sa famille (B1 à B8).</p></div>
+    <div class="box"><h3>Besoins métier (viabilité)</h3><ul><li>Rester une participation aux frais plafonnée, et non un service de taxi (K8)</li><li>Gagner la confiance dès le premier trajet, car un premier essai raté fait abandonner le produit</li><li>Limiter les risques : appartenance vérifiée, signalement, partage avec un proche</li></ul></div>
+    <div class="box"><h3>Contraintes techniques (faisabilité)</h3><ul><li>Android d'entrée de gamme, données rares, coupures de réseau et d'électricité</li><li>Un secours par SMS ou appel pour chaque action critique</li><li>Pas de paiement réel dans le prototype</li></ul></div>
+  </div>
+  <h3 style="margin-top:28px">Indicateurs de succès, mesurés pendant les tests</h3>
+  <div class="kpi">
+    <div><strong>80 %</strong>de réussite sans aide, au minimum, pour chaque tâche</div>
+    <div><strong>60 s</strong>au plus, en médiane, pour trouver et réserver un trajet (T1)</div>
+    <div><strong>0</strong>erreur de paiement</div>
+    <div><strong>70</strong>de score SUS moyen, au minimum</div>
+  </div>
+</div></section>
+
+<section class="band alt" id="methode"><div class="in">
+  <h2>Chaque élément cite sa source : une parole, la fiche ou le cours</h2>
+  <div class="key"><span><span class="src V">V12</span> Verbatim d'entretien (annexe A)</span><span><span class="src">F</span> Fiche du cas filé</span><span><span class="src">C</span> Cours : heuristiques, lois, WCAG</span></div>
+  <div class="grid">
+    <div class="box"><h3>Recherche</h3><ul>
+      <li>5 entretiens semi-directifs de 25 minutes, avec les profils P1 à P5 : 3 étudiantes et 2 étudiants, habitant de 6 à 15 km du campus</li>
+      <li>Le guide suit les six temps du cours : il part du vécu et ne parle du service qu'à la fin</li>
+      <li>Les réponses ont été regroupées par thème en 14 constats, puis traduites en besoins et en exigences</li>
+      <li>Guide, réponses, 31 verbatims et synthèse : <b>annexe A</b></li>
+    </ul></div>
+    <div class="box"><h3>Limites de l'échantillon</h3><ul>
+      <li>5 personnes sur un seul campus : les résultats orientent la conception, mais on ne peut pas les généraliser</li>
+      <li>Les entretiens sont déclaratifs, et ce que les gens disent n'est pas toujours ce qu'ils font. Les tests sur prototype servent à le vérifier.</li>
+      <li>Les enquêteurs sont eux-mêmes étudiants, ce qui crée un risque de connivence et de projection</li>
+      <li>Aucun participant conducteur : ce point de vue relève du groupe de 4</li>
+    </ul></div>
+    <div class="box"><h3>Contexte de Ouagadougou retenu</h3><ul>
+      <li>Ville de deux-roues. Sans moto, on prend le bus ou le taxi, ou on se fait déposer <span class="src V">V02</span></li>
+      <li>Le mobile money (Orange Money, Moov Money) côtoie les espèces</li>
+      <li>Rendez-vous donnés par un repère connu plutôt que par une adresse <span class="src V">V22</span></li>
+      <li>Forte chaleur et plein soleil, poussière en saison sèche, coupures d'électricité <span class="src V">V06</span></li>
+    </ul></div>
+  </div>
+</div></section>
+
+<section class="band" id="besoins"><div class="in">
+  <h2>Huit besoins : arriver à l'heure, payer juste, se sentir en sécurité</h2>
+  <p>Un besoin décrit ce que l'étudiant cherche à accomplir. Sous chaque besoin figurent les verbatims qui le fondent, puis les exigences qui y répondent.</p>
+  <div class="grid" id="needs"></div>
+</div></section>
+
+<section class="band alt" id="contraintes"><div class="in">
+  <h2>Onze contraintes cadrent chaque choix d'écran</h2>
+  <div class="grid" id="cons"></div>
+</div></section>
+
+<section class="band" id="personas"><div class="in">
+  <h2>Awa veut savoir qui vient la chercher ; Issa veut savoir combien il paie</h2>
+  <div class="persona">
+    <div class="avatar">
+      <div class="ini" aria-hidden="true">A</div>
+      <h3>Awa, 20 ans · persona principal</h3>
+      <p>Licence 2, université publique</p>
+      <p>Quartier périphérique, à environ 12 km du campus, sans moto</p>
+      <p style="margin-top:10px;font-size:14px">Construite à partir de P1, P2 et P5</p>
+      <blockquote>« Si c'est quelqu'un de l'université et que ma famille sait avec qui je suis, je peux essayer. » (V13)</blockquote>
+    </div>
+    <div class="grid">
+      <div class="box"><h3>Objectifs</h3><ul><li>Principal : arriver à l'heure en cours, même quand l'horaire change la veille</li><li>Secondaires : dépenser au plus 300 F par trajet, et rassurer sa famille</li></ul></div>
+      <div class="box"><h3>Contexte d'usage</h3><ul><li>Android d'entrée de gamme, presque plein</li><li>N'allume ses données que quand elle en a besoin</li><li>Paie avec Orange Money ou en espèces, souvent debout et dehors</li></ul></div>
+      <div class="box"><h3>Difficultés et craintes</h3><ul><li>Monter avec un inconnu, surtout un homme, tôt le matin ou le soir</li><li>Un prix qui change à l'arrivée</li><li>Se tromper de numéro en payant</li></ul></div>
+    </div>
+  </div>
+  <div class="emp" id="emp"></div>
+  <div class="grid" style="margin-top:18px">
+    <div class="box"><h3>Persona secondaire : Issa, 20 ans</h3><p>Licence 1. Il habite à environ 15 km et sort à 5 h 30 pour un cours à 7 h. Il est déjà monté avec des inconnus : « pour moi, c'est l'argent qui compte d'abord ». Il paie surtout en espèces. Construit à partir de P3 et P4.</p><p><span class="v">« Le prix doit être écrit avant, pas après. »</span> <span class="src V">V23</span></p></div>
+    <div class="box"><h3>Ce qu'Issa change à la conception</h3><ul><li>Le prix doit être visible avant toute autre information, pas seulement la confiance (E03)</li><li>Ne rien payer si le trajet n'a pas lieu (E21)</li><li>Trouver un autre conducteur tout de suite en cas d'absence (E23)</li></ul></div>
+  </div>
+  <h3 style="margin-top:28px">Scénario d'usage d'Awa</h3>
+  <div class="grid" id="scen"></div>
+</div></section>
+
+<section class="band alt" id="parcours"><div class="in">
+  <h2>Les pires moments : comparer les offres et faire face à un imprévu</h2>
+  <p>Voici le parcours d'Awa, de la veille à son arrivée au campus. Chaque point de blocage indique les exigences qui y répondent.</p>
+  <div class="step h"><span>Étape</span><span>Ce qu'elle fait, ce qu'elle dit</span><span>Point de contact</span><span>Émotion</span><span>Blocage et exigences</span></div>
+  <div id="steps"></div>
+</div></section>
+
+<section class="band" id="lexique"><div class="in">
+  <h2>L'interface reprend les mots des étudiants, pas ceux du taxi</h2>
+  <p>Ce lexique reste le même dans tout le dossier, dans les wireframes et dans le prototype.</p>
+  <div class="scroll"><table class="stack"><thead><tr><th>Ce que disent les étudiants</th><th>À l'écran</th><th>Pourquoi</th></tr></thead><tbody id="lex"></tbody></table></div>
+</div></section>
+
+<section class="band alt" id="exigences"><div class="in">
+  <h2>15 exigences Must suffisent pour que le parcours fonctionne</h2>
+  <p>Chaque exigence dit <em>quoi</em> sans dire <em>comment</em>, ne traite qu'une seule chose et se vérifie en test. Le classement suit la méthode MoSCoW du cours.</p>
+  <div id="req"></div>
+</div></section>
+
+<section class="band" id="tests"><div class="in">
+  <h2>Cinq tâches sans indice et huit questions vérifient les exigences</h2>
+  <p>Les consignes reprennent les mots d'un étudiant et ne nomment jamais un bouton. Après chaque tâche, le testeur note la facilité de 1 à 5, et il remplit le questionnaire SUS en fin de séance.</p>
+  <div class="scroll"><table class="stack"><thead><tr><th>Tâche</th><th>Consigne donnée au testeur</th><th>Exigences vérifiées</th></tr></thead><tbody id="tasks"></tbody></table></div>
+  <h3 style="margin-top:26px">Questions après les tâches, sans revenir à l'écran</h3>
+  <div class="scroll"><table class="stack"><thead><tr><th>Question</th><th>Exigence</th></tr></thead><tbody id="post"></tbody></table></div>
+</div></section>
+
+<section class="band next" id="suite"><div class="in">
+  <h2>La suite : arborescence et wireframes à partir de cette liste</h2>
+  <ol>
+    <li>Le groupe relit et valide cette liste. Chacun doit pouvoir défendre chaque Must avec son verbatim.</li>
+    <li>Construire l'arborescence et la navigation : un parcours linéaire par étapes, plus un accès direct à « Mon trajet ».</li>
+    <li>Dessiner les 4 écrans en wireframes annotés, avec les états chargement, aucun résultat, hors connexion et erreur.</li>
+    <li>Définir un design system d'une dizaine de composants, avec les contrastes vérifiés, puis monter le prototype Figma.</li>
+    <li>Tester avec 5 personnes et noter pour chaque exigence le statut : confirmée, à revoir ou non testée.</li>
+  </ol>
+</div></section>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const V={V01:"Si le cours est à 7 h, je dois sortir à 5 h 30.",V02:"C'est pas loin, mais sans moto c'est loin.",V03:"Les horaires changent souvent : on l'apprend la veille sur le groupe WhatsApp de la promo.",V04:"J'allume les données seulement quand j'en ai besoin.",V05:"La mémoire est pleine : pour installer une appli, je dois supprimer des photos.",V06:"Avec les coupures, mon téléphone est souvent à 20 %.",V07:"Je préfère appeler, c'est plus rapide que d'écrire.",V08:"J'ai payé le prix de deux jours de nourriture.",V09:"Il dit “j'arrive”, mais tu ne sais pas s'il arrive vraiment.",V10:"On attendait sans rien savoir.",V11:"À l'arrivée, il a dit un autre prix.",V12:"Il roulait trop vite et je n'avais pas de casque. J'ai eu peur tout le long.",V13:"Si c'est quelqu'un de l'université et que ma famille sait avec qui je suis, je peux essayer.",V14:"Avec un homme que je ne connais pas, non. Avec une fille, peut-être.",V15:"Si je vois sa tête, sa moto et sa plaque, ça va.",V16:"J'ai peur qu'il garde mon numéro et qu'il m'appelle après.",V17:"Je ne veux pas payer avant d'être monté.",V18:"On donne 200 ou 300 pour le carburant, ça dépend de la distance.",V19:"Quand ce n'est pas fixé, tu es gêné : tu donnes combien ?",V20:"Je me suis trompée d'un chiffre, l'argent est parti chez quelqu'un d'autre.",V21:"L'écran a bloqué, je ne savais pas si c'était passé, alors j'ai renvoyé.",V22:"Il faut me dire où il passe exactement, un endroit que tout le monde connaît.",V23:"Le prix doit être écrit avant, pas après.",V24:"S'il n'a pas de deuxième casque, je ne monte pas.",V25:"Si ça ne va pas, je dois pouvoir appeler quelqu'un tout de suite.",V26:"Annuler sans palabre, et en trouver un autre tout de suite.",V27:"Quand il n'y a pas de connexion, au moins je dois pouvoir l'appeler.",V28:"Il faut que ça marche avec un petit téléphone.",V29:"Pas trop de choses à lire.",V30:"Pouvoir réserver le même trajet chaque semaine.",V31:"Que ma sœur sache avec qui je suis et par où on passe."};
+const src=s=>s.split(' ').map(x=>`<span class="src${x[0]==='V'?' V':''}"${V[x]?` title="« ${V[x]} »"`:''}>${x}</span>`).join(' ');
+const vq=id=>`<span class="v">« ${V[id]} »</span> <span class="src V">${id}</span>`;
+
+const phones=[
+ {t:'1. Chercher',body:'<div class="card"><span>Aller au campus</span><span>Rentrer</span></div><div class="card"><span>Départ</span><strong>Mon quartier</strong></div><div class="card"><span>Quand</span><strong>Demain 6 h 30</strong></div><div class="card"><span>Déjà utilisé</span><span>Pharmacie du carrefour</span></div>',btn:'Trouver un trajet',e:'E01 E02 E15 E26'},
+ {t:'2. Résultats',body:'<div class="card"><span>Ousmane · université vérifiée</span><strong>300 F</strong></div><div class="card"><span>Passe à 6 h 40</span><span>Pharmacie</span></div><div class="card"><span>Casque passager</span><strong>Oui</strong></div><div class="card"><span>Inès · université vérifiée</span><strong>250 F</strong></div>',btn:'Choisir ce trajet',e:'E03 E04 E05 E18 E23 E25'},
+ {t:'3. Confirmation',body:'<div class="card"><span>Statut</span><strong>Confirmé</strong></div><div class="card"><span>Vous payez</span><strong>250 F à l\'arrivée</strong></div><div class="card"><span>Sans connexion</span><strong>Code 4821</strong></div><div class="card"><span>Rappel</span><span>6 h 25 · casque</span></div>',btn:'Prévenir un proche',e:'E06 E07 E08 E09 E16 E19 E20 E21 E22'},
+ {t:'4. Problème',body:'<div class="card"><span>Il est en retard</span></div><div class="card"><span>Il n\'est pas venu</span></div><div class="card"><span>Changer l\'heure ou le lieu</span></div><div class="card"><span>Je ne me sens pas en sécurité</span></div>',btn:'Appeler',e:'E09 E10 E17 E24'}
+];
+$('phones').innerHTML=phones.map(p=>`<div class="ph"><div class="scr"><b>${p.t}</b>${p.body}<div class="btn">${p.btn}</div></div><div class="tags">${p.e.split(' ').map(x=>`<span>${x}</span>`).join('')}</div></div>`).join('')+'<p style="grid-column:1/-1;font-size:14px;margin:0">Écrans schématiques avec des prénoms, montants et codes fictifs. Sous chaque écran figurent les exigences qu\'il porte.</p>';
+
+const needs=[
+ ['B1','Arriver au campus à l\'heure malgré des horaires qui changent, à l\'aller comme au retour','V01 V02 V03 V30','E01 E02 E08 E26 E27'],
+ ['B2','Savoir exactement ce qu\'il va payer, sans surprise','V08 V11 V18 V19 V23','E03 E25'],
+ ['B3','Se sentir en sécurité avec le conducteur et rassurer sa famille','V12 V13 V14 V15 V16 V24 V25 V31','E04 E16 E17 E18 E19 E20 E28'],
+ ['B4','Savoir où et quand retrouver le conducteur, et s\'il arrive','V09 V10 V22','E05 E07'],
+ ['B5','Payer sans risque de perdre de l\'argent','V17 V20 V21','E06 E21 E22'],
+ ['B6','Continuer avec un petit téléphone et une connexion qui coupe','V04 V05 V06 V27 V28','E09 E15'],
+ ['B7','Réagir vite quand le trajet se passe mal','V26','E10 E23 E24'],
+ ['B8','Comprendre l\'écran dehors, d\'une main, sans effort de lecture','V07 V29','E11 E12 E13 E14']
+];
+$('needs').innerHTML=needs.map(([i,t,v,e])=>`<div class="box"><h3>${i}</h3><p style="margin:0 0 8px">${t}</p><div>${src(v)}</div><p style="margin:8px 0 0;font-size:14px;color:var(--mute)">Exigences : ${e}</p></div>`).join('');
+
+const cons=[
+ ['Contexte d\'usage',[['K1','Lisible en plein soleil, dans la chaleur et la poussière','F'],['K2','Utilisable à une main, debout ou en marchant','F'],['K3','Français simple, icônes toujours accompagnées de texte','F V29']]],
+ ['Technique',[['K4','Android d\'entrée de gamme (4 participants sur 5), souvent à la mémoire pleine','F V05'],['K5','Peu de données, connexion qui coupe : secours par SMS ou par appel','F V04'],['K6','Batterie souvent basse, à cause des coupures d\'électricité','V06']]],
+ ['Paiement et métier',[['K7','Orange Money, Moov Money ou espèces, sans saisie possible','F'],['K8','Participation aux frais du conducteur : ce n\'est pas un service de taxi','F'],['K9','Un seul parcours, 3 à 4 écrans','F']]],
+ ['Éthique',[['K10','Anonymat : aucun nom, numéro ni plaque réels dans les documents','F'],['K11','Tout se teste sur prototype, personne ne monte à moto','F']]]
+];
+$('cons').innerHTML=cons.map(([g,l])=>`<div class="box"><h3>${g}</h3><ul>${l.map(([i,t,s])=>`<li><strong>${i}</strong> ${t} ${src(s)}</li>`).join('')}</ul></div>`).join('');
+
+const emp=[
+ ['Ce qu\'elle dit',vq('V13')],
+ ['Ce qu\'elle pense','« Et s\'il me demande un autre prix à l\'arrivée ? » « Et s\'il garde mon numéro ? »'],
+ ['Ce qu\'elle fait','Elle suit le groupe WhatsApp de sa promotion, n\'allume ses données qu\'au besoin et vérifie trois fois un numéro avant d\'envoyer de l\'argent.'],
+ ['Ce qu\'elle ressent','La peur d\'attendre seule tôt le matin, le stress de rater un cours et la gêne de ne pas savoir combien donner.']
+];
+$('emp').innerHTML=emp.map(([t,d])=>`<div><h3>${t}</h3><p style="margin:0">${d}</p></div>`).join('');
+
+const scen=[
+ ['Contexte','Mardi soir, Awa est chez elle, avec peu de données mobiles.'],
+ ['Déclencheur','Sur le groupe WhatsApp de la promotion, elle apprend que le cours de mercredi est avancé à 7 h.'],
+ ['Objectif','Trouver un trajet fiable pour 6 h 30, à 300 F au plus.'],
+ ['Obstacles','Elle ne connaît pas les conducteurs, a peur d\'attendre seule, et sa connexion coupe.'],
+ ['Fin de l\'histoire','Elle choisit une conductrice de l\'université qui passe à 6 h 40 devant la pharmacie du carrefour, avec un casque passager, pour 250 F payés à l\'arrivée. Elle envoie le trajet à sa sœur et reçoit un rappel à 6 h 25.']
+];
+$('scen').innerHTML=scen.map(([t,d])=>`<div class="box"><h3>${t}</h3><p style="margin:0">${d}</p></div>`).join('');
+
+const steps=[
+ ['La veille','Apprend que le cours est avancé à 7 h','V03','Groupe WhatsApp',-1,'L\'information arrive tard, et aucun bus ne passe si tôt','E01 E02'],
+ ['Chercher','Allume ses données, indique son quartier et l\'heure','V04','Appli : écran Chercher',-1,'Connexion faible, peu de données','E15 E26'],
+ ['Comparer','Regarde qui passe, à quelle heure et pour combien','V11','Appli : écran Résultats',-2,'Peur d\'un prix qui change et d\'un inconnu','E03 E04 E18 E25'],
+ ['Réserver','Choisit un conducteur et un moyen de paiement','V20','Appli : écran Confirmation',-1,'Peur de se tromper en payant','E06 E07 E21'],
+ ['Prévenir','Envoie le trajet à sa sœur','V31','SMS ou WhatsApp',1,'Rassurée quand un proche sait avec qui elle part','E16 E20'],
+ ['Attendre','Va au point de rendez-vous et reçoit le rappel','V09','Notification ou SMS',-1,'Ne sait pas s\'il arrive vraiment','E05 E07 E08 E19'],
+ ['Imprévu','Le conducteur a du retard','V26','Écran Problème, appel',-2,'Risque de rater le cours','E09 E10 E17 E23 E24'],
+ ['Arrivée','Descend au campus et paie','V23','Espèces ou mobile money',2,'Soulagée si le prix est celui annoncé','E03 E22']
+];
+const emo=x=>`<div class="emo"><i class="n" style="width:${x<0?-x*50:0}%"></i><i class="p" style="width:${x>0?x*50:0}%"></i></div><span>${x<0?(x<-1?'Très tendue':'Tendue'):(x>1?'Très soulagée':'Rassurée')}</span>`;
+$('steps').innerHTML=steps.map(([t,a,v,c,x,f,e])=>`<div class="step"><div class="t">${t}</div><div>${a}<small>${vq(v)}</small></div><div>${c}</div><div>${emo(x)}</div><div>${f}<small>${src(e)}</small></div></div>`).join('');
+
+const lex=[
+ ['« Quelqu\'un qui me dépose », « il passe »','« Trouver un trajet », « Il passe à 6 h 40 »','« Course » et « chauffeur » évoquent le taxi (K8)'],
+ ['« Le prix » (V23)','« Vous payez 250 F », expliqué par « participation aux frais »','Le mot « payer » est compris de tous, et l\'explication dit pourquoi ce n\'est pas un taxi (E25)'],
+ ['« Où il passe », « un endroit que tout le monde connaît » (V22)','« Point de rendez-vous : pharmacie du carrefour »','Un repère plutôt qu\'une adresse (E05)'],
+ ['« Quelqu\'un de l\'université » (V13)','« Université vérifiée »','Reprend le critère de confiance cité (E04)'],
+ ['« Orange Money », « Moov Money »','Le nom de l\'opérateur, ou « Espèces »','Aucun participant ne dit « mobile money » (K7)'],
+ ['« Ma famille », « ma sœur » (V13, V31)','« Prévenir un proche »','Couvre la famille et les amis ; à vérifier en T3'],
+ ['« Il est en retard », « il n\'est pas venu »','Les mêmes phrases sur les boutons de l\'écran Problème','Plus clair que « Signaler un incident » (E10)'],
+ ['« À 6 h 30 », « 300 F »','Heures en « 6 h 40 », montants en « 250 F »','Le format habituel, pas « 06:40 » ni « XOF »']
+];
+$('lex').innerHTML=lex.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('');
+
+const req={
+ M:['Must have','sans elle, le parcours ne fonctionne pas',[
+  ['E01','L\'étudiant trouve un trajet entre son quartier et le campus, dans un sens comme dans l\'autre, en 3 actions au plus','V01 V02 F','1','T1 réussie sans aide par au moins 4 testeurs sur 5, en moins de 60 s'],
+  ['E02','L\'étudiant choisit le jour et l\'heure de départ, y compris pour le lendemain','V01 V03 F','1','T1 (demain 7 h) : au moins 4 sur 5 sans erreur de jour ni d\'heure'],
+  ['E03','Le montant total à payer est visible avant la réservation, et il ne change plus ensuite','V08 V11 V19 V23 F','2','T2 : 5 sur 5 annoncent le montant exact'],
+  ['E04','Avant de réserver, l\'étudiant peut identifier le conducteur : appartenance à l\'université vérifiée, photo, moto et plaque','V13 V15 F','2','Au moins 4 sur 5 citent 2 éléments de confiance à la question « Pourquoi ce conducteur ? »'],
+  ['E05','Le lieu de rendez-vous est désigné par un repère connu de tous, avec l\'heure de passage','V22 C','2, 3','Au moins 4 sur 5 disent où et quand aller sans revenir à l\'écran'],
+  ['E06','L\'argent ne peut partir ni vers un mauvais destinataire, ni pour un mauvais montant','V20 F C','3','Aucun champ de numéro ou de montant à remplir ; aucune erreur de paiement sur 5 testeurs'],
+  ['E07','L\'étudiant voit à tout moment où en est son trajet : en attente, confirmé, conducteur en route, annulé','V09 V10 C','3','5 sur 5 savent dire où en est leur trajet'],
+  ['E08','Un rappel prévient l\'étudiant avant l\'heure de passage','V09 F','3','Au moins 4 sur 5 savent quand ils seront prévenus'],
+  ['E09','Sans connexion internet, l\'étudiant peut joindre le conducteur et confirmer ou annuler son trajet','V04 V07 V27 F','3, 4','T5 : au moins 4 sur 5 trouvent le secours'],
+  ['E10','Signaler un problème ou annuler se fait en 2 actions au plus depuis le trajet réservé','V26 F C','4','T4 réussie par au moins 4 sur 5, en moins de 30 s'],
+  ['E11','Le texte atteint un contraste d\'au moins 4,5:1, et les composants d\'au moins 3:1','F C','Tous','100 % des couleurs vérifiées à l\'outil ; T1 réalisée dehors'],
+  ['E12','Les actions principales mesurent au moins 48 px et restent à portée du pouce','F C','Tous','Mesure dans Figma ; 5 sur 5 font T1 à une main'],
+  ['E13','Chaque icône est accompagnée d\'un libellé texte','F','Tous','Audit : 100 % des icônes ont un libellé'],
+  ['E14','Les textes sont courts et en français simple, avec les mots du lexique','V07 V29 F','Tous','Aucun mot incompris relevé en test'],
+  ['E15','Le parcours fonctionne sur un petit écran et avec une connexion lente : aucune information indispensable n\'est seulement dans une carte ou une image','V04 V05 V06 V28 F','Tous','Prototype de 360 px de large sans défilement horizontal ; chaque information clé existe en texte']
+ ]],
+ S:['Should have','importante, mais le parcours reste possible sans elle',[
+  ['E16','L\'étudiant partage son trajet (conducteur, plaque, heure, lieu) avec un proche en 2 actions','V13 V31 F','3','T3 réussie par au moins 4 sur 5'],
+  ['E17','En cas de danger, l\'étudiant joint un proche ou les secours en 1 action depuis son trajet','V25','4','Au moins 4 sur 5 trouvent l\'action à la question posée après les tâches'],
+  ['E18','Avant de réserver, l\'étudiant sait si le conducteur fournit un casque passager','V12 V24','2','Au moins 4 sur 5 répondent juste à « Ce conducteur a-t-il un casque pour vous ? »'],
+  ['E19','Un rappel du port du casque apparaît avant le départ','V12 F','3','Au moins 4 sur 5 l\'ont remarqué'],
+  ['E20','Le numéro personnel de l\'étudiant n\'est pas communiqué au conducteur','V16','3','Aucun numéro personnel visible dans le prototype ; au moins 4 sur 5 le comprennent'],
+  ['E21','Si le trajet n\'a pas lieu, l\'étudiant ne paie rien','V17','3','Au moins 4 sur 5 répondent juste à « S\'il ne vient pas, que devient votre argent ? »'],
+  ['E22','Un paiement par mobile money confirme clairement qu\'il est passé','V21 C','3','Aucun double paiement en test'],
+  ['E23','Quand aucun trajet ne convient, l\'écran propose une suite : autre heure, autre conducteur, être prévenu','V26 C','2','Au moins 4 sur 5 savent quoi faire devant « aucun trajet »'],
+  ['E24','L\'étudiant corrige l\'heure ou le lieu sans tout recommencer','F C','4','Au moins 4 sur 5 réussissent la correction'],
+  ['E25','Une phrase courte explique la participation : frais partagés, montant plafonné, ce n\'est pas un taxi','V18 V19 F C','2','Au moins 4 sur 5 la reformulent correctement']
+ ]],
+ C:['Could have','souhaitable si le temps le permet',[
+  ['E26','Les lieux déjà utilisés sont proposés','C','1','T1 refaite plus vite au 2e essai'],
+  ['E27','L\'étudiant refait un trajet habituel en une action','V30 C','1','Un trajet passé est relancé en moins de 15 s'],
+  ['E28','L\'étudiante peut choisir de voyager uniquement avec une conductrice','V14','2','Avis recueilli au débriefing des testeuses']
+ ]],
+ W:['Won\'t have','écartée pour cette version',[
+  ['W1','Création de compte et gestion complète du profil','F','—','Hors périmètre fixé par la fiche'],
+  ['W2','Notation détaillée des conducteurs','F','—','Hors périmètre fixé par la fiche'],
+  ['W3','Paiement réel et liaison avec un opérateur','F','—','Hors périmètre fixé par la fiche'],
+  ['W4','Suivi GPS en temps réel du conducteur','V04 V06','—','Coûte trop de données et de batterie (K5, K6)'],
+  ['W5','Mise en relation par intelligence artificielle','F','—','Hors périmètre fixé par la fiche'],
+  ['W6','Interface en mooré ou en dioula','F','—','La fiche impose le français simple ; piste pour une version suivante']
+ ]]
+};
+$('req').innerHTML=Object.entries(req).map(([k,[t,d,rows]])=>`<div class="pri"><span class="${k}">${t}</span>${d} · ${rows.length} exigences</div><div class="scroll"><table class="stack"><thead><tr><th>ID</th><th>Exigence</th><th>Sources</th><th>Écran</th><th>${k==='W'?'Raison':'Critère de test'}</th></tr></thead><tbody>${rows.map(([i,e,s,sc,c])=>`<tr><td class="id">${i}</td><td>${e}</td><td>${src(s)}</td><td>${sc}</td><td>${c}</td></tr>`).join('')}</tbody></table></div>`).join('');
+
+const tasks=[
+ ['T1','« Vous avez cours demain à 7 h. Trouvez quelqu\'un qui vous dépose depuis chez vous, et réservez. » (dehors, à une main)','E01 E02 E11 E12 E13 E15 E26'],
+ ['T2','« Combien allez-vous payer, quand, et comment ? »','E03 E06 E21 E25'],
+ ['T3','« Vous voulez que votre famille sache avec qui vous partez. Faites-le. »','E16'],
+ ['T4','« Il est 6 h 45, le conducteur n\'est pas là. Que faites-vous ? »','E07 E10 E24'],
+ ['T5','« Vous n\'avez plus de connexion. Assurez-vous que votre trajet tient toujours. »','E09']
+];
+$('tasks').innerHTML=tasks.map(([i,c,e])=>`<tr><td class="id">${i}</td><td>${c}</td><td>${e}</td></tr>`).join('');
+const post=[['« Pourquoi avez-vous choisi ce conducteur ? »','E04'],['« Où et à quelle heure devez-vous être ? »','E05'],['« Ce conducteur a-t-il un casque pour vous ? »','E18'],['« Le conducteur a-t-il votre numéro de téléphone ? »','E20'],['« S\'il ne vient pas, que devient votre argent ? »','E21'],['« Si vous ne vous sentez pas en sécurité pendant l\'attente, que faites-vous ? »','E17'],['« À quoi sert la somme que vous payez ? »','E25'],['« Y a-t-il un mot que vous n\'avez pas compris ? »','E14']];
+$('post').innerHTML=post.map(([q,e])=>`<tr><td>${q}</td><td>${e}</td></tr>`).join('');
+}
+</script>
+</body>
+</html>
