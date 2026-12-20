@@ -5,6 +5,9 @@ Interfaces_utilisateurs_et_experience_ui_ux.pdf
 # Rapport de l'autre groupe (noms réels), non versionné
 livrables/dossier (2).pdf
 
+# Sources HTML des PDF, gardées en local
+livrables/*.html
+
 # Système
 .DS_Store
 Thumbs.db

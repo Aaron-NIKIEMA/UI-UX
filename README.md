@@ -24,7 +24,8 @@ Le prototype tient en 4 écrans :
 | Annexe A | Guide d'entretien, recrutement anonymisé, réponses, verbatims, synthèse | Fait |
 | 2 | Arborescence, navigation, wireframes annotés des 4 écrans et de leurs états | Fait |
 | 3 | Prototype Figma documenté : composants, contrastes, navigation | À venir |
-| 4 | Rapport de test (5 testeurs, SUS) et plan d'amélioration | À venir |
+| 4 | Protocole de test, rapport (5 testeurs, SUS) et plan d'amélioration | Protocole prêt, résultats après les séances |
+| Annexe B | Fiches d'observation, une par testeur (U1 à U5) | Prêt à imprimer |
 | Dossier | Page de titre, sommaire, assemblage final | À venir |
 
 ## Contenu du dépôt
@@ -33,13 +34,52 @@ Le prototype tient en 4 écrans :
 livrables/
 ├── Partie1_Cadrage_besoins_exigences.pdf   # Partie 1 (13 pages)
 ├── Partie2_Architecture_wireframes.pdf     # Partie 2 (21 pages)
+├── Partie4_Tests_amelioration.pdf          # Partie 4 (12 pages)
 ├── AnnexeA_Guide_entretien_reponses.pdf    # Annexe A (13 pages)
-├── 01_besoins_exigences.html               # source de la Partie 1
-├── 02_architecture_wireframes.html         # source de la Partie 2
-└── A_guide_entretien_reponses.html         # source de l'annexe A
+└── AnnexeB_Fiches_observation.pdf          # Annexe B (11 pages)
 ```
 
-Les PDF sont les documents à lire et à rendre. Les fichiers HTML sont leurs sources : on corrige le HTML, puis on régénère le PDF.
+Un PDF par partie pour l'instant. À la fin, tout est assemblé en un seul dossier PDF.
+
+## Répartition
+
+Les Parties 1 et 2 et l'annexe A sont faites : elles comptent dans la part de la personne 3. Les deux autres membres choisissent entre eux les rôles 1 et 2.
+
+### Personne 1 : design system et écrans 3 et 4
+
+- Figma : copier la page « 01 - Design System » du groupe de 4 sans toucher aux 10 composants communs.
+- Figma : créer les composants passager (C11 et suivants : carte trajet, statut en étapes, feuille, choix de paiement, champ repère, sens aller/retour, rappel), chacun avec ses états (repos, actif, désactivé, chargement, succès, erreur).
+- Figma : écrans 3 et 4 en haute fidélité, avec leurs états.
+- Dossier : 3.3 (catalogue des composants et règles d'usage) et 3.4 (contrastes et zones tactiles).
+- Interlocuteur du groupe de 4 pour les points communs.
+
+### Personne 2 : écrans 1 et 2, puis prototype
+
+- Figma : écrans 1 et 2 en haute fidélité (recherche, liste des conducteurs, fiche, récapitulatif), avec leurs états.
+- Figma : prototype relié selon le schéma de navigation de la Partie 2, avec T1 à T5 jouables de bout en bout (T5 hors connexion).
+- Dossier : 3.1 (parcours couverts), 3.2 (choix d'interface reliés aux exigences) et 3.5 (écrans annotés).
+
+### Personne 3 : tests et dossier
+
+- Fait : Parties 1 et 2, annexe A, protocole de test (4.1 à 4.9), fiches d'observation (annexe B).
+- Recruter 5 étudiants (U1 à U5), faire un test à blanc, puis animer les 5 séances.
+- Dossier : 4.10 à 4.12 (résultats, problèmes, plan d'amélioration).
+- Tenir le journal de projet : qui fait quoi, décisions, retours en arrière.
+- Assembler le dossier final en un seul PDF : couverture, sommaire, parties 1 à 4, annexes.
+
+### Ensemble
+
+- Relire les Parties 1 et 2.
+- Faire valider par le groupe de 4 les points communs : choix Orange Money, Moov Money ou Espèces côté passager (« Mobile Money » côté conducteur), flux demande puis acceptation, motifs de signalement en miroir, bouton rouge « Urgence ».
+- Séances de test : la personne 3 anime, la personne 1 ou 2 observe.
+- Préparer l'oral.
+
+### Qui attend quoi
+
+- La personne 1 livre d'abord les composants : la personne 2 en a besoin pour ses écrans.
+- Le test à blanc commence quand le prototype de la personne 2 est prêt.
+- Les personnes 1 et 2 remettent leur texte et les exports de leurs écrans à la personne 3, qui les met à la charte du dossier.
+- Une branche par personne ; un autre membre relit avant le passage sur `main`.
 
 ## Partie 1 en chiffres
 
