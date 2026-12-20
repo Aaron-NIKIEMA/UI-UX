@@ -5,42 +5,45 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Guide d'entretien passager</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;
---bg:light-dark(#ffffff,#150d0a);--ink:light-dark(#1d1410,#f4ece6);--mute:light-dark(#5b4a40,#c9b8ad);
---red:#a3161b;--sun:#fcd116;--sunink:#1d1410;
---line:light-dark(#e6dcd4,#3a2a22);--panel:light-dark(#faf6f2,#1f1511);--tag:light-dark(#f1e6dc,#2d1f19)}
+--bg:light-dark(#FFFFFF,#0B1220);--ink:light-dark(#0F172A,#F1F5F9);--mute:light-dark(#334155,#CBD5E1);
+--pri:#1D4ED8;--pril:light-dark(#EFF6FF,#172554);--prib:light-dark(#BFDBFE,#1E40AF);--pritx:light-dark(#1D4ED8,#BFDBFE);
+--acc:var(--pril);--accink:var(--pritx);
+--ok:light-dark(#047857,#6EE7B7);--okl:light-dark(#ECFDF5,#052E1C);--off:#C2410C;--urg:#B91C1C;
+--line:light-dark(#E2E8F0,#1E293B);--card:light-dark(#CBD5E1,#334155);--ctl:#64748B;
+--panel:light-dark(#F8FAFC,#111827);--scr:light-dark(#F1F5F9,#0F172A);--tag:light-dark(#F1F5F9,#1E293B);--tree:light-dark(#94A3B8,#475569)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:Archivo,Inter,sans-serif;line-height:1.05;margin:0 0 .5em}
-h1{font-size:clamp(32px,5vw,50px);font-weight:800}
-h2{font-size:clamp(24px,3.2vw,34px);font-weight:800}
+h1,h2,h3{font-family:Inter,system-ui,sans-serif;line-height:1.05;margin:0 0 .5em}
+h1{font-size:clamp(32px,5vw,50px);font-weight:700}
+h2{font-size:clamp(24px,3.2vw,34px);font-weight:700}
 h3{font-size:19px;font-weight:700}
 p{max-width:70ch;margin:.4em 0 .9em}
 a{color:inherit}
 .band{padding-block:clamp(28px,4vw,60px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
 .in{max-width:1240px;margin:0 auto}
 .alt{background:var(--panel)}
-.top{background:var(--red);color:#fff}
-.top p{color:#fbe9e7}
+.top{background:var(--pri);color:#fff}
+.top p{color:#DBEAFE}
 .meta{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
 .meta span{background:rgba(255,255,255,.14);padding:4px 10px;border-radius:6px;font-size:14px;font-weight:600}
 .lead{font-size:18px}
 .time{margin-top:26px;display:flex;gap:4px;flex-wrap:wrap}
-.seg{background:#fff;color:#1d1410;border-radius:10px;padding:12px;min-height:118px;display:flex;flex-direction:column;justify-content:space-between;flex-basis:120px}
-.seg b{font-family:Archivo,sans-serif;font-size:16px;line-height:1.1}
-.seg small{font-size:14px;color:#5b4a40}
-.seg .m{font:800 30px Archivo,sans-serif;color:var(--red)}
+.seg{background:#fff;color:#0F172A;border-radius:10px;padding:12px;min-height:118px;display:flex;flex-direction:column;justify-content:space-between;flex-basis:120px}
+.seg b{font-family:Inter,sans-serif;font-size:16px;line-height:1.1}
+.seg small{font-size:14px;color:#334155}
+.seg .m{font:700 30px Inter,sans-serif;color:var(--pri)}
 .figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:18px}
-.figs div{border-top:3px solid var(--sun);padding-top:8px}
-.figs strong{display:block;font:800 34px Archivo,sans-serif}
+.figs div{border-top:3px solid var(--acc);padding-top:8px}
+.figs strong{display:block;font:700 34px Inter,sans-serif}
 nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
 nav .scroll{display:flex;gap:4px;padding:8px max(5vw,16px);max-width:1240px;margin:0 auto}
 nav a{flex:none;text-decoration:none;padding:10px 12px;border-radius:6px;font-weight:600;font-size:15px}
-nav a:hover,nav a:focus-visible{background:var(--tag);outline:2px solid var(--red);outline-offset:-2px}
+nav a:hover,nav a:focus-visible{background:var(--tag);outline:2px solid var(--pri);outline-offset:-2px}
 .scroll{overflow-x:auto}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px}
 .box{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px}
@@ -50,31 +53,54 @@ table{border-collapse:collapse;width:100%;font-size:15px}
 th,td{text-align:left;vertical-align:top;padding:10px 8px;border-bottom:1px solid var(--line)}
 th{font-size:14px;color:var(--mute)}
 td.id{font-weight:700;white-space:nowrap}
-.script{background:var(--panel);border-left:4px solid var(--red);padding:16px 18px;border-radius:0 10px 10px 0;max-width:80ch}
+.script{background:var(--panel);border-left:4px solid var(--pri);padding:16px 18px;border-radius:0 10px 10px 0;max-width:80ch}
 .script p{margin:.5em 0}
-button{font:600 15px Inter,sans-serif;min-height:44px;padding:0 16px;border-radius:8px;border:2px solid var(--red);background:var(--red);color:#fff;cursor:pointer}
-button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+button{font:600 15px Inter,sans-serif;min-height:44px;padding:0 16px;border-radius:8px;border:2px solid var(--pri);background:var(--pri);color:#fff;cursor:pointer}
+button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .part{margin-top:34px;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;border-bottom:2px solid var(--ink);padding-bottom:6px}
 .part h3{margin:0;font-size:22px}
 .part span{color:var(--mute);font-weight:600}
 .q{margin-top:22px}
-.q h4{font:700 18px Archivo,Inter,sans-serif;margin:0 0 4px;line-height:1.2}
-.q h4 em{font-style:normal;color:var(--red);margin-right:6px}
+.q h4{font:700 18px Inter,system-ui,sans-serif;margin:0 0 4px;line-height:1.2}
+.q h4 em{font-style:normal;color:var(--pri);margin-right:6px}
 .q .rel{color:var(--mute);font-size:15px;margin:0 0 10px}
 .ans{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:10px}
 .a{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:10px 12px;font-size:15px}
 .alt .a{background:var(--bg)}
 .p{display:inline-block;font-weight:700;font-size:13px;background:var(--ink);color:var(--bg);border-radius:5px;padding:1px 7px;margin-right:6px}
 .v{font-weight:600}
-.vid{display:inline-block;font-size:13px;font-weight:700;background:var(--sun);color:var(--sunink);border-radius:5px;padding:0 6px;margin-left:4px;white-space:nowrap}
+.vid{display:inline-block;font-size:13px;font-weight:700;background:var(--acc);color:var(--accink);border-radius:5px;padding:0 6px;margin-left:4px;white-space:nowrap}
 .ins{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:14px;align-items:center;border-top:1px solid var(--line);padding:12px 0}
 @media(max-width:700px){.ins{grid-template-columns:minmax(0,1fr)}}
 .ins small{display:block;color:var(--mute);font-size:14px;margin-top:2px}
 .bar{display:flex;align-items:center;gap:10px}
 .bar .t{flex:1;height:14px;background:var(--tag);border-radius:7px;overflow:hidden}
-.bar .t i{display:block;height:100%;background:var(--red)}
+.bar .t i{display:block;height:100%;background:var(--pri)}
 .bar b{white-space:nowrap;font-size:15px}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+/* Design system commun de l'appli (Figma « IIAAS7 », page « 01 - Design System ») :
+   Inter, texte #0F172A, bleu #1D4ED8 pour l'action, vert #047857 pour le vérifié,
+   cartes blanches à contour #CBD5E1, rayon 12, ombre « Ombre/Carte » sur fond #F1F5F9 */
+h1,h2,h3{letter-spacing:-.01em}
+.alt{background:var(--scr)}
+.box{background:var(--bg);border:1.5px solid var(--card);border-radius:12px;box-shadow:0 2px 6px rgba(15,23,42,.06)}
+.alt .box{background:var(--bg)}
+.meta span{border-radius:999px;padding:4px 12px;background:rgba(255,255,255,.16)}
+.src{border-radius:999px;padding:1px 8px;background:var(--tag);border:1px solid var(--card);color:var(--ink)}
+.src.V{background:var(--pril);border-color:var(--prib);color:var(--pritx)}
+.next{background:#0F172A;color:#fff}
+nav a:hover,nav a:focus-visible{background:var(--pril);outline-color:var(--pri)}
+button:focus-visible{outline-color:#93C5FD}
+.seg{border-radius:12px;box-shadow:0 2px 6px rgba(15,23,42,.18)}
+.figs div{border-top-color:rgba(255,255,255,.7)}
+.top .figs div{border-top-color:rgba(255,255,255,.7)}
+.a{background:var(--bg);border:1.5px solid var(--card);border-radius:12px;box-shadow:0 2px 6px rgba(15,23,42,.06)}
+.alt .a{background:var(--bg)}
+.vid{border-radius:999px;padding:0 7px;background:var(--pril);color:var(--pritx);border:1px solid var(--prib)}
+.p{border-radius:999px;padding:1px 8px}
+.script{border-left-color:var(--pri);background:var(--pril);border-radius:0 12px 12px 0}
+.bar .t i{background:var(--pri)}
+.part{border-bottom-color:var(--card)}
 @page{size:A4;margin:13mm 12mm 16mm}
 @media print{
 :root{color-scheme:light}
@@ -88,7 +114,7 @@ p{max-width:none}
 .box,.a,.step,tr,.ph,.ins,.kpi div,.emp div,.seg,.script,.q h4,.q .rel{break-inside:avoid}
 h2,h3,h4,.part,.pri,.q h4,.q .rel{break-after:avoid}
 .scroll{overflow:visible}
-.ph{box-shadow:none;border:1.5px solid #1d1410}
+.ph{box-shadow:none;border:1.5px solid #0F172A}
 .persona{grid-template-columns:minmax(0,1fr) minmax(0,2fr)}
 .step{grid-template-columns:82px minmax(0,1.35fr) minmax(0,.85fr) 100px minmax(0,1fr);font-size:9.5pt;gap:10px}
 .step.h{display:grid}
@@ -175,7 +201,7 @@ h1,h2,h3,h4{break-inside:avoid}
 
 <section class="band alt" id="guide"><div class="in">
   <h2>17 questions en six temps, avec les réponses de P1 à P5</h2>
-  <p>Les verbatims surlignés en jaune portent un identifiant. C'est lui qui relie chaque parole aux besoins et aux exigences du cadrage.</p>
+  <p>Les verbatims en gras portent un identifiant, dans une étiquette bleue. C'est lui qui relie chaque parole aux besoins et aux exigences du cadrage.</p>
   <div id="qs"></div>
 </div></section>
 
@@ -216,7 +242,7 @@ const recr=[
 $('recr').innerHTML=recr.map(r=>`<tr>${r.map((c,i)=>`<td${i?'':' class="id"'}>${c}</td>`).join('')}</tr>`).join('');
 
 const V={
- V01:['P4',"Si le cours est à 7 h, je dois sortir à 5 h 30.",'B1','E01 E02'],
+ V01:['P4',"Si le cours est à 7 h, je dois sortir à 5 h 30.",'B1','E01 E02'],
  V02:['P5',"C'est pas loin, mais sans moto c'est loin.",'B1','E01'],
  V03:['P1',"Les horaires changent souvent : on l'apprend la veille sur le groupe WhatsApp de la promo.",'B1','E02'],
  V04:['P1',"J'allume les données seulement quand j'en ai besoin.",'B6','E09 E15'],
@@ -267,7 +293,7 @@ const Q=[
  [1,"Combien de jours par semaine venez-vous, et vos horaires sont-ils toujours les mêmes ?",null,[
   "5 jours. {V03}",
   "4 à 5 jours. Des cours sont annulés au dernier moment : « tu viens pour rien ».",
-  "Tous les jours, toujours à 7 h 30 : « mon emploi du temps ne bouge pas beaucoup ».",
+  "Tous les jours, toujours à 7 h 30 : « mon emploi du temps ne bouge pas beaucoup ».",
   "5 jours. Cours à 7 h trois jours par semaine, à 10 h les autres jours.",
   "Les horaires de TP changent chaque semaine. Certains finissent à 19 h, et elle rentre alors de nuit."]],
  [1,"Quel téléphone utilisez-vous, et comment faites-vous pour internet ?","Relance : le réseau coupe-t-il ? Et la batterie ?",[
@@ -283,10 +309,10 @@ const Q=[
   "Surtout des espèces. Orange Money seulement quand ses parents lui envoient de l'argent.",
   "Orange Money et espèces, selon les cas."]],
  [2,"Racontez-moi la dernière fois que vous êtes venu(e) au campus, depuis le moment où vous êtes sorti(e) de chez vous.","Relances : à quelle heure ? Combien cela a coûté ? Qu'avez-vous fait en attendant ?",[
-  "Hier : à l'arrêt à 6 h 15, bus arrivé 25 min plus tard, plein, debout tout le trajet. Arrivée juste à l'heure pour un devoir, « avec le cœur qui bat ».",
+  "Hier : à l'arrêt à 6 h 15, bus arrivé 25 min plus tard, plein, debout tout le trajet. Arrivée juste à l'heure pour un devoir, « avec le cœur qui bat ».",
   "Lundi : le bus tardait, elle a pris un taxi pour ne pas rater son TD. {V08}",
   "Ce matin : il a appelé trois camarades. Le troisième passait près de chez lui, mais il a fallu l'attendre 20 min au carrefour. {V09}",
-  "Hier : sorti à 5 h 30, marche jusqu'à l'arrêt dans le noir, puis attente « sans savoir s'il allait passer ». Bus à 6 h 10, arrivée à 7 h 05, en retard.",
+  "Hier : sorti à 5 h 30, marche jusqu'à l'arrêt dans le noir, puis attente « sans savoir s'il allait passer ». Bus à 6 h 10, arrivée à 7 h 05, en retard.",
   "Mardi : une camarade de TP l'a déposée à moto. Elle lui a donné 200 F pour le carburant, « pour ne pas être un poids »."]],
  [2,"Racontez-moi une fois où ce trajet s'est mal passé.","Relances : qu'avez-vous fait ? Comment ça s'est terminé ?",[
   "Le bus est tombé en panne en route, et personne ne savait quand le suivant passerait. {V10}",

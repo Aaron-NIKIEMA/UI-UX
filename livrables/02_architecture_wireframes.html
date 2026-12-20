@@ -1,0 +1,814 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Architecture et wireframes passager</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#FFFFFF,#0B1220);--ink:light-dark(#0F172A,#F1F5F9);--mute:light-dark(#334155,#CBD5E1);
+--pri:#1D4ED8;--pril:light-dark(#EFF6FF,#172554);--prib:light-dark(#BFDBFE,#1E40AF);--pritx:light-dark(#1D4ED8,#BFDBFE);
+--acc:var(--pril);--accink:var(--pritx);
+--ok:light-dark(#047857,#6EE7B7);--okl:light-dark(#ECFDF5,#052E1C);--off:#C2410C;--urg:#B91C1C;
+--line:light-dark(#E2E8F0,#1E293B);--card:light-dark(#CBD5E1,#334155);--ctl:#64748B;
+--panel:light-dark(#F8FAFC,#111827);--scr:light-dark(#F1F5F9,#0F172A);--tag:light-dark(#F1F5F9,#1E293B);--tree:light-dark(#94A3B8,#475569)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Inter,system-ui,sans-serif;line-height:1.05;margin:0 0 .5em}
+h1{font-size:clamp(32px,5vw,50px);font-weight:700}
+h2{font-size:clamp(24px,3.2vw,34px);font-weight:700}
+h3{font-size:19px;font-weight:700}
+p{max-width:72ch;margin:.4em 0 .9em}
+a{color:inherit}
+.band{padding-block:clamp(28px,4vw,60px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+.alt{background:var(--panel)}
+.top{background:var(--pri);color:#fff}
+.top p{color:#DBEAFE}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.meta span{background:rgba(255,255,255,.14);padding:4px 10px;border-radius:6px;font-size:14px;font-weight:600}
+.lead{font-size:18px}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .scroll{display:flex;gap:4px;padding:8px max(5vw,16px);max-width:1240px;margin:0 auto}
+nav a{flex:none;text-decoration:none;padding:10px 12px;border-radius:6px;font-weight:600;font-size:15px}
+nav a:hover,nav a:focus-visible{background:var(--tag);outline:2px solid var(--pri);outline-offset:-2px}
+.scroll{overflow-x:auto}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:18px}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px}
+.alt .box{background:var(--bg)}
+.box ul{margin:.3em 0 0;padding-left:1.1em}.box li{margin:.3em 0}
+.box p:last-child{margin-bottom:0}
+.src{display:inline-block;font-size:13px;font-weight:600;padding:1px 7px;border-radius:5px;background:var(--tag);white-space:nowrap;margin:1px 0}
+.src.V{background:var(--acc);color:var(--accink)}
+.rule{display:inline-block;font-size:12.5px;font-weight:600;padding:1px 7px;border-radius:5px;border:1px solid var(--tree);white-space:nowrap;margin:1px 0}
+.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin-top:22px}
+.kpi div{border-top:3px solid var(--acc);padding-top:8px;font-size:15px;color:#DBEAFE}
+.kpi strong{display:block;font:700 34px Inter,sans-serif;color:#fff}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:9px 8px;border-bottom:1px solid var(--line)}
+th{font-size:14px;color:var(--mute)}
+td.id{font-weight:700;white-space:nowrap}
+tr.grp td{background:var(--tag);font-weight:700;font-family:Inter,sans-serif;font-size:15px;padding:7px 8px}
+.ok{color:var(--pri);font-weight:700}
+.next{background:var(--pri);color:#fff}
+.next ol{max-width:82ch;padding-left:1.2em}.next li{margin:.5em 0}
+.steps5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:8px}
+@media(max-width:860px){.steps5{grid-template-columns:minmax(0,1fr)}}
+.steps5 div{border:1px solid var(--line);border-radius:10px;padding:14px;background:var(--panel)}
+.steps5 .here{border:2px solid var(--pri)}
+.steps5 small{display:block;font-weight:700;font-size:13px;color:var(--pri);margin-bottom:4px}
+.steps5 .later small{color:var(--mute)}
+.steps5 b{font-family:Inter,sans-serif;font-size:17px;display:block;margin-bottom:4px}
+.steps5 p{font-size:14px;margin:0}
+/* arborescence */
+.tree,.tree ul{list-style:none;margin:0;padding:0}
+.tree ul{padding-left:24px}
+.tree li{position:relative;padding:4px 0 4px 4px;font-size:15px}
+.tree ul li::before{content:"";position:absolute;left:-15px;top:0;bottom:0;border-left:2px solid var(--tree)}
+.tree ul li:last-child::before{bottom:auto;height:17px}
+.tree ul li::after{content:"";position:absolute;left:-15px;top:16px;width:13px;border-top:2px solid var(--tree)}
+.tree .scr>span:first-child{font-weight:700;font-family:Inter,sans-serif;font-size:16px}
+.ts{display:inline-block;font-size:12px;font-weight:700;padding:1px 7px;border-radius:5px;background:var(--pri);color:#fff;margin-left:6px;vertical-align:1px}
+.ts.k{background:var(--ink);color:var(--bg)}
+.eids{font-size:13px;color:var(--mute);margin-left:6px;white-space:nowrap}
+.out li{text-decoration:line-through;color:var(--mute)}
+/* schéma */
+.fig{margin:18px 0 0}
+.fig svg{width:100%;height:auto;display:block;color:var(--ink)}
+.fig figcaption{font-size:14px;color:var(--mute);margin-top:8px;max-width:90ch}
+/* écrans */
+.sw{display:grid;grid-template-columns:auto minmax(0,1fr);gap:30px;align-items:start;margin-top:16px}
+.sw+.sw{margin-top:34px}
+@media(max-width:700px){.sw{grid-template-columns:minmax(0,1fr)}.wfc{justify-self:center}}
+.wfc{margin:0;display:flex;flex-direction:column;align-items:center;gap:8px;padding:0 28px}
+.wfc>figcaption{font-size:14px;font-weight:700}
+.notes{list-style:none;margin:0;padding:0;display:grid;gap:12px 22px;align-content:start}
+.notes li{display:grid;grid-template-columns:26px minmax(0,1fr);gap:8px}
+.notes .n{width:24px;height:24px;border-radius:50%;background:var(--acc);color:#0F172A;font:700 12px/21px Inter,sans-serif;text-align:center;border:1.5px solid #0F172A}
+.notes b{display:block;font-size:15px}
+.notes p{margin:1px 0 4px;font-size:14.5px;max-width:none}
+.tg{display:flex;flex-wrap:wrap;gap:4px}
+.states{display:grid;grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:22px 18px;margin-top:10px}
+.st{margin:0;display:flex;flex-direction:column;align-items:center;gap:8px}
+.st .wf{zoom:.66}
+.st figcaption{align-self:stretch;font-size:14px}
+.st figcaption b{display:block;font-size:14.5px}
+.st figcaption p{margin:2px 0 4px;max-width:none}
+/* wireframes : mêmes conventions que les wireframes du côté conducteur (Figma « IIAAS7 », page « Design ») :
+   texte #1A1A1A et #5C5C5C, contours #9E9E9E, en-tête #EDEDED, aplats #2B2B2B, pastilles #D9480F, pointillés 4/4.
+   Un écran = 360 × 800 dp, dessiné ici à 256 px de large. */
+.wf{width:256px;flex:none;color:#1A1A1A;font:11px/1.35 Inter,system-ui,sans-serif;text-align:left}
+.wf .sc{border:1.5px solid #9E9E9E;background:#fff;min-height:569px;display:flex;flex-direction:column;position:relative}
+.wf b{font-weight:600}
+.wf .sb{display:flex;justify-content:space-between;font-size:9px;font-weight:600;color:#5C5C5C;padding:6px 11px 2px;background:#EDEDED}
+.wf .hd{background:#EDEDED;border-bottom:1.5px solid #9E9E9E;padding:3px 11px 9px;display:flex;flex-direction:column;gap:5px}
+.wf .hd>.row.sp{min-height:20px}
+.wf .back{display:inline-flex;align-items:center;gap:2px;font-size:10px;font-weight:600;color:#5C5C5C}
+.wf .back .ic{width:12px;height:12px}
+.wf .pill{display:inline-flex;align-items:center;min-height:19px;border:1.2px solid #9E9E9E;background:#fff;border-radius:999px;padding:0 8px;font-size:9.5px;font-weight:600}
+.wf .pad{padding:10px 11px 11px;display:flex;flex-direction:column;gap:9px;flex:1}
+.wf .ttl{font:600 15px/1.2 Inter,sans-serif}
+.wf .big{font:700 13.5px/1.25 Inter,sans-serif}
+.wf .stp,.wf .lbl{font-size:9.5px;font-weight:500;color:#5C5C5C}
+.wf .lbl{margin-bottom:4px}
+.wf .hint{font-size:9.5px;color:#5C5C5C;margin-top:4px;display:flex;gap:4px;align-items:center}
+.wf .seg{display:grid;grid-template-columns:1fr 1fr;border:1.5px solid #9E9E9E;border-radius:999px;padding:2px}
+.wf .seg span{display:flex;align-items:center;justify-content:center;gap:4px;min-height:30px;font-weight:600;border-radius:999px}
+.wf .seg .on{background:#2B2B2B;color:#fff}
+.wf .fld{border:1.5px solid #9E9E9E;border-radius:6px;min-height:34px;padding:0 9px;display:flex;align-items:center;gap:7px;font-weight:600}
+.wf .ro{border-style:dashed;font-weight:500}
+.wf .ic.chev{margin-left:auto}
+.wf .chips{display:flex;flex-wrap:wrap;gap:5px}
+.wf .chip{border:1.5px solid #9E9E9E;border-radius:999px;padding:0 10px;min-height:28px;display:inline-flex;align-items:center;font-weight:500;font-size:10.5px}
+.wf .chip.on{background:#2B2B2B;border-color:#2B2B2B;color:#fff;font-weight:600}
+.wf .card{border:1.5px solid #9E9E9E;border-radius:8px;padding:8px 9px;display:flex;flex-direction:column;gap:6px;background:#fff}
+.wf .card.dash{border-style:dashed}
+.wf .card.thick{border:2.5px solid #1A1A1A}
+.wf .row{display:flex;align-items:center;gap:6px}
+.wf .sp{justify-content:space-between}
+.wf .btn{background:#2B2B2B;color:#fff;border:1.5px solid #2B2B2B;border-radius:6px;min-height:36px;display:flex;align-items:center;justify-content:center;gap:6px;font-weight:600;font-size:12px;padding:0 10px;text-align:center;line-height:1.15}
+.wf .btn.o{background:#fff;color:#1A1A1A;border-color:#1A1A1A}
+.wf .btn.sm{min-height:30px;font-size:10.5px;padding:0 8px}
+.wf .btn.t{background:none;border-color:transparent;color:#1A1A1A;text-decoration:underline;min-height:28px;font-weight:500}
+.wf .btn.dis{background:#D6D6D6;border-color:#D6D6D6;color:#5C5C5C}
+.wf .btn.thick{border-width:2.5px}
+.wf .two{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.wf .bottom{margin:auto -11px -11px;display:flex;flex-direction:column;gap:6px;padding:8px 11px 11px;border-top:1.5px solid #9E9E9E;background:#fff}
+.wf .av{width:30px;height:30px;border-radius:50%;background:#D6D6D6;border:1.5px solid #9E9E9E;flex:none;display:grid;place-items:center;font-weight:700;font-size:12px}
+.wf .av.l{width:42px;height:42px;font-size:15px}
+.wf .img{background:repeating-linear-gradient(45deg,#E4E4E4 0 5px,#F5F5F5 5px 10px);border:1.5px solid #9E9E9E;border-radius:6px;display:grid;place-items:center;font-size:9px;font-weight:600;color:#5C5C5C;text-align:center;flex:none}
+.wf .price{font:700 16px/1 Inter,sans-serif;white-space:nowrap}
+.wf .badge{display:inline-flex;align-items:center;gap:3px;font-size:9.5px;font-weight:600;border:1.2px solid #1A1A1A;border-radius:999px;padding:1px 6px;white-space:nowrap}
+.wf .badge .ic{width:10px;height:10px;stroke-width:3}
+.wf .info{background:#EDEDED;border-radius:6px;padding:7px 9px;font-size:10px;display:flex;gap:6px;align-items:flex-start}
+.wf .done{background:#EDEDED;border:1.5px solid #9E9E9E;border-radius:8px;padding:8px 9px;display:flex;gap:7px;align-items:flex-start}
+.wf .ban{border:1.5px dashed #9E9E9E;background:#F5F5F5;border-radius:6px;padding:8px 9px;font-weight:600;font-size:10px;display:flex;gap:6px;align-items:center}
+.wf .ic{width:14px;height:14px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.wf .sk{background:#D6D6D6;border-radius:4px;height:9px}
+.wf .tog{width:32px;height:18px;border:1.5px solid #1A1A1A;border-radius:999px;position:relative;flex:none}
+.wf .tog::after{content:"";position:absolute;left:2px;top:2px;width:11px;height:11px;border-radius:50%;background:#2B2B2B}
+.wf .pay{display:flex;flex-direction:column;gap:5px}
+.wf .radio{display:flex;align-items:center;gap:8px;min-height:30px;border:1.5px solid #9E9E9E;border-radius:6px;padding:0 9px;font-weight:600}
+.wf .radio i{width:14px;height:14px;border-radius:50%;border:2px solid #1A1A1A;flex:none;display:grid;place-items:center}
+.wf .radio.on{border:2px solid #1A1A1A}
+.wf .radio.on i::after{content:"";width:6px;height:6px;border-radius:50%;background:#2B2B2B}
+.wf .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:3px;position:relative}
+.wf .steps::before{content:"";position:absolute;left:12%;right:12%;top:8px;border-top:2px solid #9E9E9E}
+.wf .steps span{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:9px;font-weight:600;text-align:center;color:#5C5C5C;position:relative}
+.wf .steps i{width:18px;height:18px;border-radius:50%;border:2px solid #1A1A1A;display:grid;place-items:center;background:#fff;font-style:normal}
+.wf .steps .ok i{background:#2B2B2B;border-color:#2B2B2B;color:#fff}
+.wf .steps .ok i .ic{width:10px;height:10px;stroke-width:3}
+.wf .steps .cur{color:#1A1A1A;text-decoration:underline;text-underline-offset:2px}
+.wf .steps .cur i{border-width:3px}
+.wf .steps .cur i::after{content:"";width:6px;height:6px;border-radius:50%;background:#2B2B2B}
+.wf .dim{background:#BDBDBD;padding:12px 12px 26px;display:flex;flex-direction:column;gap:7px}
+.wf .dim.tall{padding-bottom:150px}
+.wf .dim .sk{background:#9E9E9E}
+.wf .sheet{border-top:1.5px solid #9E9E9E;border-radius:16px 16px 0 0;background:#fff;margin-top:-14px;padding:8px 11px 11px;display:flex;flex-direction:column;gap:8px;flex:1;position:relative}
+.wf .handle{width:36px;height:4px;border-radius:2px;background:#9E9E9E;align-self:center}
+.wf .list{display:flex;flex-direction:column;gap:7px}
+.wf .list .btn{justify-content:flex-start;min-height:40px;font-size:11.5px;text-align:left}
+.wf .lockbg{background:#EDEDED;flex:1;padding:0 10px 12px;display:flex;flex-direction:column;gap:8px}
+.wf .lockbg .sb{padding-inline:4px;background:none}
+.wf .clock{font:700 40px/1 Inter,sans-serif;text-align:center;margin-top:22px}
+.wf .date{text-align:center;font-weight:600;margin-bottom:14px}
+.wf .notif{border:1.5px solid #9E9E9E;border-radius:10px;padding:9px;background:#fff;display:flex;flex-direction:column;gap:5px}
+.wf .bubble{background:#fff;border:1.5px solid #9E9E9E;border-radius:10px 10px 10px 2px;padding:7px 9px;font-size:10px}
+.mk{position:absolute;left:-37px;top:-1px;--l:18px;width:19px;height:19px;border-radius:50%;background:#D9480F;color:#fff;font:700 10.5px/19px Inter,sans-serif;text-align:center;font-style:normal;z-index:3}
+.mk::after{content:"";position:absolute;left:100%;top:9px;width:var(--l);border-top:1.5px solid #D9480F}
+.mk.r::after{left:auto;right:100%}
+.wf .sb>.mk,.wf .hd>.mk{left:-26px;--l:18px}
+.wf .card .mk{left:-48px;--l:29px}
+.wf .card.rel>.mk{left:-37px;--l:18px}
+.wf .hd .mk.r{left:auto;right:-37px;--l:18px}
+.wf .card .mk.r{left:auto;right:-48px;--l:29px}
+.wf .bottom.rel>.mk{left:-26px;--l:18px}
+.wf .row.hd1{align-items:flex-start}
+.wf .who{flex:1;display:flex;flex-direction:column;align-items:flex-start;gap:3px}
+.wf .who>.row{align-self:stretch}
+.rel{position:relative}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}.stack tr.grp td{padding-inline-start:0}.stack tr.grp td::before{display:none}}
+/* Design system commun de l'appli (Figma « IIAAS7 », page « 01 - Design System ») :
+   Inter, texte #0F172A, bleu #1D4ED8 pour l'action, vert #047857 pour le vérifié,
+   cartes blanches à contour #CBD5E1, rayon 12, ombre « Ombre/Carte » sur fond #F1F5F9 */
+h1,h2,h3{letter-spacing:-.01em}
+.alt{background:var(--scr)}
+.box{background:var(--bg);border:1.5px solid var(--card);border-radius:12px;box-shadow:0 2px 6px rgba(15,23,42,.06)}
+.alt .box{background:var(--bg)}
+.meta span{border-radius:999px;padding:4px 12px;background:rgba(255,255,255,.16)}
+.src{border-radius:999px;padding:1px 8px;background:var(--tag);border:1px solid var(--card);color:var(--ink)}
+.src.V{background:var(--pril);border-color:var(--prib);color:var(--pritx)}
+.next{background:#0F172A;color:#fff}
+nav a:hover,nav a:focus-visible{background:var(--pril);outline-color:var(--pri)}
+button:focus-visible{outline-color:#93C5FD}
+.ok{color:var(--ok)}
+.ts{border-radius:999px;padding:1px 8px}
+.rule{border-radius:999px;padding:1px 8px;border-color:var(--card)}
+.steps5 div{background:var(--bg);border:1.5px solid var(--card);border-radius:12px;box-shadow:0 2px 6px rgba(15,23,42,.06)}
+.steps5 .here{border:2px solid var(--pri)}
+.notes .n{background:#D9480F;color:#fff;border:0;font:700 12px/24px Inter,sans-serif}
+.kpi div{border-top-color:rgba(255,255,255,.7)}
+@page{size:A4;margin:13mm 12mm 16mm}
+@media print{
+.in>h3{padding-top:4px}
+:root{color-scheme:light}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{font-size:10.5pt;line-height:1.45}
+nav{display:none!important}
+.band{padding:6mm 0 1mm}
+.top,.next{padding:9mm 8mm;border-radius:8px}
+h1{font-size:27pt}h2{font-size:16.5pt}h3{font-size:12.5pt}
+p{max-width:none}
+.box,tr,.notes li,.st,.kpi div,.wfc,.steps5 div,.fig{break-inside:avoid}
+h1,h2,h3{break-inside:avoid;break-after:avoid}
+.scroll{overflow:visible}
+.brk{break-before:page}
+table{font-size:9.5pt}th{font-size:9pt}
+.grid{gap:12px}
+.box{padding:12px 14px}
+.steps5{grid-template-columns:repeat(5,minmax(0,1fr))}
+.steps5 div{padding:10px}
+.steps5 p{font-size:9pt}
+.tree li{font-size:9.5pt;padding:2px 0 2px 4px}
+.tree ul li:last-child::before{height:13px}
+.tree ul li::after{top:12px}
+.sw{gap:18px;margin-top:8px}
+.notes{gap:6px 16px}
+.notes b{font-size:9.5pt}.notes p{font-size:9pt;margin-bottom:2px}
+.sw+.sw{margin-top:0;break-before:page}
+#tree{grid-template-columns:repeat(2,minmax(0,1fr))}
+#lecture .grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+#lecture .box p{font-size:9pt}
+#errs td{font-size:8.8pt}
+.rule,.src{font-size:8pt}
+.states{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 12px}
+.st figcaption,.st figcaption b{font-size:9pt}
+.kpi strong{font-size:24pt}
+}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-6.5-5.8-6.5-11a6.5 6.5 0 0 1 13 0c0 5.2-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+<symbol id="i-phone" viewBox="0 0 24 24"><path d="M6 3.5h3.2l1.6 4.3-2.2 1.5a11 11 0 0 0 6.1 6.1l1.5-2.2 4.3 1.6V18a2 2 0 0 1-2 2A15.5 15.5 0 0 1 4 5.5a2 2 0 0 1 2-2z"/></symbol>
+<symbol id="i-sms" viewBox="0 0 24 24"><path d="M4 5h16v11H10l-5 4v-4H4z"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7.5 3v5.5c0 4.6-3.2 8-7.5 9.5-4.3-1.5-7.5-4.9-7.5-9.5V6z"/><path d="M12 8v5M12 16v.5"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+<symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3.5l9 16H3z"/><path d="M12 10v4.5M12 17v.5"/></symbol>
+<symbol id="i-off" viewBox="0 0 24 24"><path d="M2.5 9a14 14 0 0 1 19 0M5.5 12.5a9.5 9.5 0 0 1 13 0M9 16a4.5 4.5 0 0 1 6 0M12 19.5v.5M3 3l18 18"/></symbol>
+<symbol id="i-back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+<symbol id="i-chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+<symbol id="i-helmet" viewBox="0 0 24 24"><path d="M4 16a8 8 0 0 1 16 0v2H4z"/><path d="M12 8v4h8"/></symbol>
+<symbol id="i-cash" viewBox="0 0 24 24"><rect x="3" y="6.5" width="18" height="11" rx="1.5"/><circle cx="12" cy="12" r="2.5"/></symbol>
+<symbol id="i-share" viewBox="0 0 24 24"><circle cx="17.5" cy="5.5" r="2.3"/><circle cx="6.5" cy="12" r="2.3"/><circle cx="17.5" cy="18.5" r="2.3"/><path d="M8.5 10.8l7-4M8.5 13.2l7 4"/></symbol>
+<symbol id="i-bell" viewBox="0 0 24 24"><path d="M6.5 16v-5a5.5 5.5 0 0 1 11 0v5l1.5 2H5z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5"/></symbol>
+<symbol id="i-repeat" viewBox="0 0 24 24"><path d="M4 11a7 7 0 0 1 12.5-4.3L19 9M19 4.5V9h-4.5M20 13a7 7 0 0 1-12.5 4.3L5 15M5 19.5V15h4.5"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="1.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></symbol>
+<symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5M12 7.5v.5"/></symbol>
+<symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V4h11l-2 4 2 4H5"/></symbol>
+<symbol id="i-spin" viewBox="0 0 24 24"><path d="M12 3.5a8.5 8.5 0 1 1-8.5 8.5"/></symbol>
+</defs>
+</svg>
+
+<header class="band top"><div class="in">
+  <div class="meta"><span>Partie 2 : architecture de l'information et wireframes</span><span>Groupe de 3 · passager étudiant</span><span>Ouagadougou</span></div>
+  <h1>Du besoin à l'écran : trouver, réserver, puis vivre son trajet</h1>
+  <p class="lead">Les 28 exigences de la Partie 1 deviennent une arborescence à deux branches, un parcours de réservation en trois étapes et quatre écrans annotés. Chaque écran est dessiné avec ses états : chargement, aucun résultat, hors connexion, erreur. Chaque choix renvoie à une exigence, à un verbatim ou à une règle du cours.</p>
+  <div class="kpi" id="kpi"></div>
+</div></header>
+
+<nav aria-label="Sections"><div class="scroll">
+  <a href="#demarche">Démarche</a><a href="#contenus">Contenus</a><a href="#arborescence">Arborescence</a><a href="#navigation">Navigation</a><a href="#lecture">Lecture</a><a href="#ecran1">Écran 1</a><a href="#ecran2">Écran 2</a><a href="#ecran3">Écran 3</a><a href="#ecran4">Écran 4</a><a href="#erreurs">Erreurs</a><a href="#tracabilite">Traçabilité</a><a href="#suite">Suite</a>
+</div></nav>
+
+<section class="band" id="demarche"><div class="in">
+  <h2>Trois des cinq étapes du cours sont traitées ici, les deux autres en Partie 3</h2>
+  <p>Le cours découpe la conception en cinq questions. Cette partie répond aux trois premières à partir des exigences, sans couleur ni style : on décide d'abord quoi montrer, où, et dans quel ordre.</p>
+  <div class="steps5">
+    <div class="here"><small>Partie 2</small><b>Structure</b><p>Quels contenus et quelles fonctions, et comment les ranger ? Inventaire et arborescence.</p></div>
+    <div class="here"><small>Partie 2</small><b>Navigation</b><p>Comment passer d'un contenu à l'autre ? Modèle de navigation et plan des écrans.</p></div>
+    <div class="here"><small>Partie 2</small><b>Composition</b><p>Que contient chaque écran, et dans quel ordre d'importance ? Wireframes annotés.</p></div>
+    <div class="later"><small>Partie 3</small><b>Interaction</b><p>Comment l'écran réagit aux actions et aux erreurs ? Prototype cliquable.</p></div>
+    <div class="later"><small>Partie 3</small><b>Apparence</b><p>Couleurs, typographie, composants : maquette haute fidélité.</p></div>
+  </div>
+</div></section>
+
+<section class="band alt" id="contenus"><div class="in">
+  <h2>Les contenus sont rangés dans l'ordre du trajet d'Awa : trouver, choisir, payer, suivre, réagir</h2>
+  <p>L'inventaire part des exigences et du parcours de la Partie 1. Il applique les quatre systèmes de l'architecture de l'information vus en cours :</p>
+  <div class="grid" style="margin-bottom:18px">
+    <div class="box"><h3>Organisation</h3><p>Les contenus sont regroupés par moment du trajet, comme Awa les vit, et non par type de donnée.</p></div>
+    <div class="box"><h3>Étiquetage</h3><p>Chaque libellé vient du lexique de la Partie 1 : « trajet », « conducteur », « Vous payez 250 FCFA », « Prévenir un proche ».</p></div>
+    <div class="box"><h3>Navigation</h3><p>Ce qui est fréquent ou critique est à un ou deux touchers. Le détail suit dans la partie Navigation.</p></div>
+    <div class="box"><h3>Recherche</h3><p>La recherche est la fonction principale : elle se fait par sens, repère et heure, jamais par mots-clés à taper.</p></div>
+  </div>
+  <div class="scroll"><table class="stack"><thead><tr><th>Contenu ou fonction</th><th>Libellé à l'écran</th><th>Exigence</th><th>Fréquence</th><th>Où</th></tr></thead><tbody id="inv"></tbody></table></div>
+</div></section>
+
+<section class="band brk" id="arborescence"><div class="in">
+  <h2>Deux branches : trouver un trajet, puis vivre son trajet</h2>
+  <p>L'arborescence ne garde que ce qui sert le trajet. La branche « Trouver » mène à la réservation. La branche « Mon trajet » réunit tout ce dont on a besoin entre la réservation et l'arrivée. Les fonctions écartées en Partie 1 n'ont aucune place dans l'appli.</p>
+  <div class="grid" id="tree"></div>
+</div></section>
+
+<section class="band alt" id="navigation"><div class="in">
+  <h2>Un parcours en trois étapes pour réserver, puis « Mon trajet » comme point de retour</h2>
+  <figure class="fig">
+    <svg viewBox="0 0 1000 352" role="img" aria-label="Plan de navigation : de Trouver un trajet à Résultats, puis à la fiche et au paiement, puis à Mon trajet, d'où l'on atteint Un problème. Les retours gardent les choix ; Mon trajet s'ouvre aussi depuis l'accueil et le rappel.">
+      <defs>
+        <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="currentColor"/></marker>
+        <marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#1D4ED8"/></marker>
+      </defs>
+      <g font-family="Inter, system-ui, sans-serif" fill="currentColor" text-anchor="middle">
+        <g fill="none" stroke-width="2.5">
+          <rect x="4" y="172" width="156" height="56" rx="10" stroke="#1D4ED8"/>
+          <rect x="213" y="172" width="156" height="56" rx="10" stroke="#1D4ED8"/>
+          <rect x="422" y="172" width="156" height="56" rx="10" stroke="#1D4ED8"/>
+          <rect x="631" y="172" width="156" height="56" rx="10" stroke="#1D4ED8"/>
+          <rect x="840" y="172" width="156" height="56" rx="10" stroke="currentColor"/>
+          <rect x="640" y="22" width="140" height="52" rx="10" stroke="currentColor" stroke-width="1.8" stroke-dasharray="5 4"/>
+        </g>
+        <g font-size="13" opacity=".8">
+          <text x="82" y="193">Écran 1 · accueil</text><text x="291" y="193">Écran 2</text><text x="500" y="193">Feuille de l'écran 2</text><text x="709" y="193">Écran 3</text><text x="918" y="193">Écran 4</text>
+        </g>
+        <g font-size="15" font-weight="700">
+          <text x="82" y="214">Trouver un trajet</text><text x="291" y="214">Résultats</text><text x="500" y="214">Fiche et paiement</text><text x="709" y="214">Mon trajet</text><text x="918" y="214">Un problème ?</text>
+        </g>
+        <g font-size="13" font-weight="600">
+          <text x="710" y="44">Rappel de 6 h 25</text><text x="710" y="62">ou appli ouverte</text>
+        </g>
+        <g stroke="#1D4ED8" stroke-width="2.5" marker-end="url(#ahr)">
+          <line x1="160" y1="200" x2="211" y2="200"/><line x1="369" y1="200" x2="420" y2="200"/><line x1="578" y1="200" x2="629" y2="200"/>
+        </g>
+        <line x1="787" y1="200" x2="838" y2="200" stroke="currentColor" stroke-width="2" marker-end="url(#ah)"/>
+        <g font-size="14.5" font-weight="600">
+          <text x="186" y="145">Trouver</text><text x="186" y="162">un trajet</text>
+          <text x="395" y="145">Voir et</text><text x="395" y="162">réserver</text>
+          <text x="604" y="145">Réserver</text><text x="604" y="162">· 250 FCFA</text>
+          <text x="813" y="162">Un problème ?</text>
+        </g>
+        <g fill="none" stroke="currentColor" stroke-width="2" marker-end="url(#ah)">
+          <path d="M50 172V108H680V170"/>
+          <path d="M750 74V170"/>
+        </g>
+        <g font-size="14.5" font-weight="600">
+          <text x="365" y="98">Carte « Mon trajet » sur l'accueil</text>
+          <text x="758" y="127" text-anchor="start">ouvre</text>
+        </g>
+        <g fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#ah)">
+          <path d="M291 228V262H110V232"/>
+          <path d="M900 228V262H730V232"/>
+          <path d="M960 228V318H30V232"/>
+        </g>
+        <g font-size="14.5">
+          <text x="200" y="283">Retour ou « Modifier » : choix gardés</text>
+          <text x="815" y="283">Personne n'est venu : autre trajet</text>
+          <text x="495" y="340">Changer l'heure ou le lieu : recherche déjà remplie</text>
+        </g>
+      </g>
+    </svg>
+    <figcaption>Trait bleu : le chemin de la réservation, en trois étapes. Pointillés : revenir ou corriger sans perdre ses choix. « Mon trajet » est le point de retour : on y arrive par la réservation, par la carte de l'accueil ou par le rappel.</figcaption>
+  </figure>
+  <p style="margin-top:22px">Le cours présente cinq modèles de navigation. Trois sont combinés ici, deux sont écartés :</p>
+  <div class="scroll"><table class="stack"><thead><tr><th>Modèle du cours</th><th>Retenu ?</th><th>Pourquoi</th></tr></thead><tbody id="models"></tbody></table></div>
+  <div class="box" style="margin-top:22px"><h3>Règles de navigation</h3><ul id="navrules"></ul></div>
+  <h3 style="margin-top:26px">Chemins les plus courts</h3>
+  <p>Nombre de touchers dans l'appli pour chaque tâche de test, comparé à la limite fixée par l'exigence.</p>
+  <div class="scroll"><table class="stack"><thead><tr><th>Tâche</th><th>Chemin</th><th>Touchers</th><th>Limite</th></tr></thead><tbody id="paths"></tbody></table></div>
+</div></section>
+
+<section class="band" id="lecture"><div class="in">
+  <h2>Comment lire les wireframes</h2>
+  <div class="grid">
+    <div class="box"><h3>Moyenne fidélité</h3><p>Noir, blanc et gris, avec les vrais textes du lexique. Les conventions sont celles des wireframes du côté conducteur, car c'est la même appli : en-tête gris avec le retour et l'étape, pied d'écran qui porte l'action principale, pointillés pour ce qui marche sans connexion. Les couleurs du design system commun arrivent en Partie 3.</p></div>
+    <div class="box"><h3>Pastilles et étiquettes</h3><p>Une pastille orange numérotée renvoie à l'annotation du même numéro. Sous chaque annotation : <span class="src">E03</span> exigence, <span class="src V">V23</span> verbatim, <span class="rule">H5 Prévention des erreurs</span> règle du cours (H1 à H10 : heuristiques de Nielsen).</p></div>
+    <div class="box"><h3>Mesures</h3><p>Chaque écran représente un téléphone de 360 × 800 dp, avec des marges de 16 dp, comme côté conducteur. Le bouton principal fait 52 dp de haut et prend toute la largeur ; aucune cible ne descend sous 48 dp. Chaque icône est suivie de son texte.</p></div>
+    <div class="box"><h3>Données fictives</h3><p>Les prénoms, montants, heures, codes et plaques sont inventés. Les plaques sont écrites « 00 AA 0000 » pour qu'aucune ne corresponde à une vraie moto.</p></div>
+  </div>
+</div></section>
+
+<section class="band alt brk" id="ecran1"><div class="in">
+  <h2>Écran 1 : trois touchers suffisent pour trouver un trajet pour demain</h2>
+  <p>C'est l'accueil. Awa l'ouvre la veille au soir, avec peu de données. Tout est déjà rempli, sauf ce qui change d'un jour à l'autre : le jour et l'heure.</p>
+  <div id="s1"></div>
+  <h3 style="margin-top:26px">États de l'écran 1</h3>
+  <div class="states" id="s1s"></div>
+</div></section>
+
+<section class="band brk" id="ecran2"><div class="in">
+  <h2>Écran 2 : le montant, l'heure et la confiance se lisent avant de toucher quoi que ce soit</h2>
+  <p>Deux vues : la liste pour comparer (2a), puis la fiche pour vérifier la moto et choisir comment payer (2b). Sur chaque carte de la liste, Issa lit d'abord le montant ; Awa lit les signes de confiance et le casque.</p>
+  <div id="s2"></div>
+  <h3 style="margin-top:26px">États de l'écran 2</h3>
+  <div class="states" id="s2s"></div>
+</div></section>
+
+<section class="band alt brk" id="ecran3"><div class="in">
+  <h2>Écran 3 : tout le trajet tient sur un écran, même sans connexion</h2>
+  <p>« Mon trajet » répond aux trois questions de l'attente : où en est le trajet, où dois-je être et à quelle heure, que faire si personne ne vient. Les informations sont enregistrées sur le téléphone et restent lisibles hors connexion.</p>
+  <div id="s3"></div>
+  <h3 style="margin-top:26px">États de l'écran 3</h3>
+  <div class="states" id="s3s"></div>
+</div></section>
+
+<section class="band brk" id="ecran4"><div class="in">
+  <h2>Écran 4 : chaque imprévu a son bouton, avec les mots des étudiants</h2>
+  <p>On y arrive par « Un problème ? » depuis Mon trajet, ou depuis la notification de rappel. Chaque choix mène à une solution, jamais à un formulaire à remplir.</p>
+  <div id="s4"></div>
+  <h3 style="margin-top:26px">États de l'écran 4</h3>
+  <div class="states" id="s4s"></div>
+</div></section>
+
+<section class="band alt brk" id="erreurs"><div class="in">
+  <h2>Six erreurs prévues, chacune avec sa sortie</h2>
+  <p>Chaque risque tiré des verbatims suit la chaîne du cours : prévenir, détecter, signaler, récupérer. La confirmation ciblée est réservée aux actions à fort enjeu : payer, partager le trajet, annuler.</p>
+  <div class="scroll"><table class="stack"><thead><tr><th>Risque</th><th>Prévenir</th><th>Détecter</th><th>Signaler</th><th>Récupérer</th></tr></thead><tbody id="errs"></tbody></table></div>
+  <h3 style="margin-top:26px">Attendre sans douter : les trois seuils de temps du cours</h3>
+  <div class="scroll"><table class="stack"><thead><tr><th>Délai</th><th>Ce que ressent l'étudiant</th><th>Ce que montre l'écran</th></tr></thead><tbody id="delays"></tbody></table></div>
+</div></section>
+
+<section class="band brk" id="tracabilite"><div class="in">
+  <h2 id="trh">Chaque exigence a sa place dans les écrans</h2>
+  <p>Le tableau est construit à partir des annotations : « 2.5 » renvoie à l'annotation 5 de l'écran 2, « 3c » à l'état c de l'écran 3. Les exigences Won't (W1 à W6) ne sont pas dessinées.</p>
+  <div class="scroll"><table class="stack"><thead><tr><th>ID</th><th>Exigence</th><th>Priorité</th><th>Écrans</th><th>Annotations et états</th></tr></thead><tbody id="mx"></tbody></table></div>
+</div></section>
+
+<section class="band next" id="suite"><div class="in">
+  <h2>La suite : maquette et prototype Figma, avec le design system commun</h2>
+  <ol>
+    <li>Le groupe relit les wireframes avec le lexique. Chacun doit pouvoir expliquer chaque annotation avec son exigence.</li>
+    <li>Partie 3 : reprendre les composants du design system commun (en-tête, bandeau de secours hors connexion, boutons principal et secondaire, puce de choix, badge « Étudiant vérifié », rappel de sécurité, motif de signalement, message de confirmation) et ajouter ceux du passager : carte trajet, statut en étapes, feuille, choix de paiement, champ repère. Chacun aura ses états : repos, actif, désactivé, chargement, succès, erreur.</li>
+    <li>Appliquer les couleurs et la typographie de l'appli : Inter, 16 px au moins, bleu #1D4ED8 pour l'action, vert pour le vérifié, orange pour la connexion, rouge pour l'urgence. Vérifier les contrastes des nouveaux composants : 4,5:1 pour le texte, 3:1 pour les composants (E11).</li>
+    <li>Monter la maquette haute fidélité et le prototype Figma en suivant le plan de navigation ci-dessus, avec les tâches T1 à T5 jouables du début à la fin.</li>
+    <li>Partie 4 : pendant les tests, noter la première action de chaque tâche pour vérifier l'arborescence, en plus des taux de réussite et du SUS.</li>
+  </ol>
+</div></section>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const I=(n,c='')=>`<svg class="ic ${c}" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-${n}"/></svg>`;
+const M=(n,s='')=>`<i class="mk ${s}">${n}</i>`;
+const R={H1:`H1 Visibilité de l'état`,H2:`H2 Monde réel`,H3:`H3 Contrôle et liberté`,H4:`H4 Cohérence`,H5:`H5 Prévention des erreurs`,H6:`H6 Reconnaissance`,H7:`H7 Flexibilité`,H8:`H8 Minimalisme`,H9:`H9 Corriger les erreurs`,H10:`H10 Aide`,Fitts:`Loi de Fitts`,Hick:`Loi de Hick`,Jakob:`Loi de Jakob`,Miller:`Mémoire de travail`,Hier:`Hiérarchie visuelle`,Prox:`Proximité`,Une:`Une action principale`,Ctr:`Contraste`,Conf:`Confirmation ciblée`};
+const src=s=>s?s.split(' ').map(x=>`<span class="src${x[0]==='V'?' V':''}">${x}</span>`).join(' '):'';
+const rules=s=>s?s.split(' ').map(x=>`<span class="rule">${R[x]}</span>`).join(' '):'';
+const SB=(t,n)=>`<div class="sb${n?' rel':''}">${n?M(n):''}<span>${t}</span><span>Réseau faible · 20 %</span></div>`;
+const wf=b=>`<div class="wf"><div class="sc">${b}</div></div>`;
+const STEPS=k=>`<div class="steps">${['Demandé','Confirmé','En route','Arrivé'].map((s,i)=>`<span class="${i<k?'ok':i===k?'cur':''}"><i>${i<k?I('check'):''}</i>${s}</span>`).join('')}</div>`;
+const HD=({back='',title='',right='',body='',mk=''}={})=>`<div class="hd${mk?' rel':''}">${mk}${back||right?`<div class="row sp">${back?`<span class="back">${I('back')}${back}</span>`:'<span></span>'}${right}</div>`:''}${title?`<div class="ttl">${title}</div>`:''}${body}</div>`;
+const HD3=(alert=true)=>HD({title:'Mon trajet',right:alert?`<span class="btn o sm thick">${I('shield')}Alerte</span>`:''});
+const RECAPROW=`<div class="row sp"><div><div class="big">Demain · vers 6 h 30</div><div>Pharmacie du carrefour → Campus</div></div><span class="btn o sm">Modifier</span></div>`;
+const RECAP=HD({back:'Trouver un trajet',right:'<span class="pill">Étape 2/3</span>',body:RECAPROW});
+const CARD=(ini,name,price,h,place,helmet,btn,mk={})=>`<div class="card"><div class="row hd1${mk.t?' rel':''}">${mk.t?M(mk.t):''}<span class="av">${ini}</span><span class="who"><span class="row sp"><b>${name}</b><span class="price${mk.p?' rel':''}">${mk.p?M(mk.p,'r'):''}${price}</span></span><span class="badge">${I('check')}${/^(Inès|Aminata)$/.test(name)?'Étudiante vérifiée':'Étudiant vérifié'}</span></span></div><div class="row${mk.h?' rel':''}">${mk.h?M(mk.h):''}${I('clock')}<span>Passe à <b>${h}</b> · ${place}</span></div><div class="row${mk.c?' rel':''}">${mk.c?M(mk.c):''}${I('helmet')}<span>Casque passager : ${helmet}</span></div><div class="btn ${btn[1]||'o'} sm">${btn[0]}</div></div>`;
+
+/* ---------- Écran 1 ---------- */
+const W1a=`${SB('21 h 40',1)}${HD({title:'Trouver un trajet',right:`<span class="pill rel">${M(2,'r')}Étape 1/3</span>`})}<div class="pad">
+<div class="seg rel">${M(3)}<span class="on">${I('check')}Aller au campus</span><span>Rentrer</span></div>
+<div class="rel">${M(4)}<div class="lbl">Départ</div><div class="fld">${I('pin')}Pharmacie du carrefour${I('chev','chev')}</div>
+<div class="lbl" style="margin-top:7px">Déjà utilisés</div><div class="chips"><span class="chip">Marché du quartier</span><span class="chip">École primaire</span></div></div>
+<div class="fld ro">${I('flag')}Arrivée : Campus</div>
+<div class="rel">${M(5)}<div class="lbl">Quand ?</div><div class="chips"><span class="chip">Aujourd'hui</span><span class="chip on">Demain</span></div>
+<div class="chips" style="margin-top:6px"><span class="chip">6 h 00</span><span class="chip on">6 h 30</span><span class="chip">7 h 00</span><span class="chip">Autre heure</span></div>
+<div class="hint">Trajets qui passent entre 6 h 15 et 6 h 45.</div></div>
+<div class="card rel">${M(6)}<div class="row sp"><span class="row">${I('repeat')}<b>Trajet habituel</b></span><span class="btn o sm">Refaire</span></div><span>Pharmacie du carrefour → Campus, 6 h 30</span></div>
+<div class="bottom rel">${M(7)}<div class="btn">${I('search')}Trouver un trajet</div></div>
+</div>`;
+const W1b=`${SB('12 h 10')}${HD({title:'Trouver un trajet'})}<div class="pad">
+<div class="card thick"><div class="row sp"><b>Mon trajet · demain</b><span class="badge">${I('check')}Confirmé</span></div><span>Inès passe à 6 h 40, pharmacie du carrefour</span><div class="btn o sm">Voir mon trajet</div></div>
+<div class="seg"><span>Aller au campus</span><span class="on">${I('check')}Rentrer</span></div>
+<div class="fld">${I('pin')}Campus</div>
+<div class="fld ro">${I('flag')}Arrivée : Pharmacie du carrefour</div>
+<div class="chips"><span class="chip on">Aujourd'hui</span><span class="chip">Demain</span></div>
+<div class="chips"><span class="chip">12 h 30</span><span class="chip">13 h 00</span><span class="chip">Autre heure</span></div>
+<div class="bottom"><div class="btn">${I('search')}Trouver un trajet</div></div></div>`;
+const W1c=`${SB('21 h 40')}${HD({title:'Trouver un trajet'})}<div class="pad">
+<div class="ban">${I('off')}Pas de connexion. Vos choix sont gardés.</div>
+<div class="seg"><span class="on">${I('check')}Aller au campus</span><span>Rentrer</span></div>
+<div class="fld">${I('pin')}Pharmacie du carrefour</div>
+<div class="chips"><span class="chip">Aujourd'hui</span><span class="chip on">Demain</span></div>
+<div class="chips"><span class="chip">6 h 00</span><span class="chip on">6 h 30</span><span class="chip">7 h 00</span></div>
+<div class="bottom"><div class="btn dis">${I('spin')}En attente du réseau</div><div class="hint">La recherche partira dès que le réseau reviendra.</div><div class="btn o">Voir mon trajet</div></div></div>`;
+
+/* ---------- Écran 2 ---------- */
+const W2a=`${SB('21 h 41')}${HD({back:'Trouver un trajet',right:'<span class="pill">Étape 2/3</span>',body:RECAPROW,mk:M(1)})}
+<div class="pad">
+<div class="info rel">${M(2)}${I('info')}<span>Vous partagez l'essence du conducteur. Chaque montant est plafonné et ne change plus : ce n'est pas un taxi.</span></div>
+<div class="row sp rel">${M(3)}<b>Conductrice uniquement</b><span class="tog"></span></div>
+<div class="lbl rel">${M(4)}3 trajets entre 6 h 15 et 6 h 45</div>
+${CARD('O','Ousmane','300 FCFA','6 h 20','pharmacie du carrefour','oui',['Voir et réserver'],{p:5,t:6,h:7,c:8})}
+${CARD('I','Inès','250 FCFA','6 h 40','pharmacie du carrefour','oui',['Voir et réserver'])}
+${CARD('M','Moussa','200 FCFA','6 h 45','rond-point de la cité','non',['Voir et réserver'])}
+<div class="btn t">Voir d'autres heures</div>
+</div>`;
+const W2b=`${SB('21 h 42')}<div class="dim"><div class="sk" style="width:55%"></div><div class="sk" style="width:85%"></div></div>
+<div class="sheet"><div class="handle"></div>
+<div><span class="pill">Étape 3/3</span></div>
+<div class="row"><span class="av l">I</span><span><b class="big">Inès</b><br><span class="badge">${I('check')}Étudiante vérifiée</span></span></div>
+<div class="row rel">${M(9)}<div class="img" style="width:78px;height:52px">Photo de la moto</div><span><b>Moto rouge</b><br>Plaque 00 AA 0000</span></div>
+<div class="row">${I('clock')}<span>Passe à <b>6 h 40</b> · pharmacie du carrefour</span></div>
+<div class="row">${I('helmet')}<span>Casque passager : oui</span></div>
+<div class="rel">${M(10)}<div class="lbl">Comment payez-vous ?</div><div class="pay"><span class="radio on"><i></i>Espèces</span><span class="radio"><i></i>Orange Money</span><span class="radio"><i></i>Moov Money</span></div></div>
+<div class="info rel">${M(11)}${I('cash')}<span><b>Vous payez 250 FCFA à l'arrivée.</b> Rien si le trajet n'a pas lieu.</span></div>
+<div class="row rel">${M(12)}${I('lock')}<span>Votre numéro reste caché.</span></div>
+<div class="bottom rel">${M(13)}<div class="btn">Réserver · 250 FCFA</div><div class="btn t">Retour aux trajets</div></div>
+</div>`;
+const SKC=`<div class="card"><div class="row"><span class="av"></span><div style="flex:1"><div class="sk" style="width:60%"></div><div class="sk" style="width:40%;margin-top:5px"></div></div></div><div class="sk" style="width:80%"></div><div class="sk" style="width:50%"></div></div>`;
+const W2c=`${SB('21 h 41')}${RECAP}<div class="pad"><div class="row">${I('spin')}<b>Recherche des trajets…</b></div>${SKC}${SKC}${SKC}</div>`;
+const W2d=`${SB('21 h 41')}${RECAP}<div class="pad">
+<div class="done">${I('info')}<span><b>Aucun trajet entre 6 h 15 et 6 h 45.</b><br>Voici ce qui reste possible :</span></div>
+<div class="card"><div class="row sp"><span><b>Vers 7 h 00</b><br>2 trajets</span><span class="btn o sm">Voir</span></div></div>
+<div class="card"><div class="row sp"><span><b>Depuis le marché du quartier</b><br>1 trajet à 6 h 35</span><span class="btn o sm">Voir</span></div></div>
+<div class="bottom"><div class="btn">${I('bell')}Me prévenir si un trajet apparaît</div></div></div>`;
+const W2e=`${SB('21 h 41')}${RECAP}<div class="pad">
+<div class="done">${I('alert')}<span><b>La recherche n'a pas abouti.</b><br>Le réseau est trop faible. Vos choix sont gardés.</span></div>
+<div class="bottom"><div class="btn">${I('repeat')}Réessayer</div><div class="btn o">Modifier la recherche</div></div></div>`;
+
+/* ---------- Écran 3 ---------- */
+const W3a=`${SB('21 h 43')}${HD({title:'Mon trajet',right:`<span class="btn o sm thick rel">${M(1,'r')}${I('shield')}Alerte</span>`})}
+<div class="pad">
+<div class="rel">${M(2)}${STEPS(1)}</div>
+<div class="rel">${M(3)}<div class="big">Inès passe demain à 6 h 40</div><div class="row" style="margin-top:3px">${I('pin')}<span>Point de rendez-vous : <b>pharmacie du carrefour</b></span></div></div>
+<div class="card rel">${M(4)}<div class="row"><span class="av">I</span><span><b>Inès</b> <span class="badge">${I('check')}Étudiante vérifiée</span><br>Moto rouge · 00 AA 0000</span></div></div>
+<div class="row rel">${M(5)}${I('cash')}<span><b>Vous payez 250 FCFA en espèces, à l'arrivée.</b><br>Rien si le trajet n'a pas lieu.</span></div>
+<div class="row rel">${M(6)}${I('bell')}<span>Rappel à 6 h 25. Inès a un casque pour vous.</span></div>
+<div class="rel">${M(7)}<div class="two"><span class="btn o sm">${I('phone')}Appeler Inès</span><span class="btn o sm">${I('sms')}SMS</span></div><div class="hint">${I('lock')}Votre numéro reste caché.</div></div>
+<div class="btn rel">${M(8)}${I('share')}Prévenir un proche</div>
+<div class="card dash rel">${M(9)}<div class="row sp"><b>Sans connexion</b><span>Code du trajet : <b>4821</b></span></div><div class="two"><span class="btn o sm">Confirmer par SMS</span><span class="btn o sm">Annuler par SMS</span></div></div>
+<div class="bottom rel">${M(10)}<div class="btn o thick">Un problème ?</div></div>
+</div>`;
+const W3b=`${SB('21 h 42')}${HD3()}<div class="pad">${STEPS(0)}
+<div class="big">Demande envoyée, en attente d'Inès</div>
+<div class="row">${I('clock')}<span>Réponse avant 22 h 15. Sinon, vous êtes prévenue et vous pouvez choisir un autre trajet.</span></div>
+<div class="row">${I('cash')}<span>Rien à payer pour l'instant.</span></div>
+<div class="bottom"><div class="btn o">Annuler la demande</div></div></div>`;
+const W3c=`${SB('6 h 30')}${HD3()}<div class="pad"><div class="ban">${I('off')}Hors connexion · informations de 6 h 05</div>${STEPS(1)}
+<div><div class="big">Inès passe à 6 h 40</div><div class="row" style="margin-top:3px">${I('pin')}<span>Pharmacie du carrefour</span></div></div>
+<div class="two"><span class="btn o sm">${I('phone')}Appeler Inès</span><span class="btn o sm">${I('sms')}SMS</span></div>
+<div class="card dash"><div class="row sp"><b>Sans connexion</b><span>Code : <b>4821</b></span></div><div class="btn sm">Confirmer par SMS</div><div class="btn o sm">Annuler par SMS</div></div>
+<div class="bottom"><div class="btn o thick">Un problème ?</div></div></div>`;
+const W3d=`${SB('7 h 01')}${HD3(false)}<div class="pad">${STEPS(3)}
+<div class="big">Vous êtes arrivée au campus</div>
+<div class="row">${I('cash')}<span>Vous payez <b>250 FCFA à Inès</b> avec Orange Money.</span></div>
+<div class="bottom"><div class="btn dis">${I('spin')}Paiement en cours… Ne renvoyez pas</div><div class="hint">Vous recevrez aussi le SMS d'Orange Money.</div></div></div>`;
+const W3e=`${SB('7 h 02')}${HD3(false)}<div class="pad">${STEPS(4)}
+<div class="done">${I('check')}<span><b>Paiement passé</b><br>250 FCFA à Inès · 7 h 02<br>Référence 000000</span></div>
+<div>Vous n'avez plus rien à faire. Bon cours !</div>
+<div class="bottom"><div class="btn o">${I('search')}Trouver un trajet pour rentrer</div></div></div>`;
+const W3f=`<div class="lockbg"><div class="sb"><span></span><span>Réseau faible · 20 %</span></div>
+<div class="clock">6 h 25</div><div class="date">Mercredi</div>
+<div class="notif"><div class="row sp"><span class="row">${I('bell')}<b>Rappel de trajet</b></span><span>maintenant</span></div><b>Inès passe à 6 h 40</b><span>Pharmacie du carrefour · casque passager : oui</span><div class="two"><span class="btn o sm">Voir mon trajet</span><span class="btn o sm">Un problème ?</span></div></div>
+<div class="bubble"><b>SMS</b> · Rappel : Inès passe à 6 h 40, pharmacie du carrefour. Casque : oui. Code 4821.</div></div>`;
+
+/* ---------- Écran 4 ---------- */
+const W4a=`${SB('6 h 47')}${HD({back:'Mon trajet',title:'Un problème ?'})}
+<div class="pad">
+<div class="rel">${M(1)}<div class="big">Que se passe-t-il ?</div><div>Trajet de 6 h 40 avec Inès</div></div>
+<div class="list">
+<div class="btn o rel">${M(2)}${I('clock')}Inès est en retard${I('chev','chev')}</div>
+<div class="btn o rel">${M(3)}${I('x')}Inès n'est pas venue${I('chev','chev')}</div>
+<div class="btn o rel">${M(4)}${I('pin')}Changer l'heure ou le lieu${I('chev','chev')}</div>
+<div class="btn o thick rel">${M(5)}${I('shield')}Je ne me sens pas en sécurité${I('chev','chev')}</div>
+</div>
+<div class="bottom"><div class="hint rel">${M(6)}${I('off')}Sans connexion, ces choix partent par SMS.</div><div class="btn t rel">${M(7)}Annuler mon trajet</div></div>
+</div>`;
+const W4b=`${SB('6 h 48')}${HD({back:'Mon trajet',title:'Un problème ?'})}
+<div class="pad">
+<div class="done rel">${M(8)}${I('check')}<span><b>Trajet annulé. Vous ne payez rien.</b><br>Inès est prévenue et son absence est enregistrée.</span></div>
+<div class="lbl rel">${M(9)}Trajets qui passent encore avant 7 h</div>
+${CARD('S','Salif','300 FCFA','6 h 55','pharmacie du carrefour','oui',['Réserver · 300 FCFA','x'])}
+${CARD('A','Aminata','250 FCFA','7 h 00','marché du quartier','oui',['Réserver · 250 FCFA','x'])}
+<div class="hint">Paiement en espèces, comme pour le trajet annulé.</div>
+<div class="bottom rel">${M(10)}<div class="btn o">${I('bell')}Me prévenir si un trajet apparaît</div></div>
+</div>`;
+const W4c=`${SB('6 h 47')}<div class="dim tall"><div class="sk" style="width:55%"></div><div class="sk" style="width:80%"></div><div class="sk" style="width:70%"></div><div class="sk" style="width:75%"></div></div>
+<div class="sheet"><div class="handle"></div><div class="big">Annuler le trajet de 6 h 40 ?</div><div>Vous ne payez rien. Inès sera prévenue.</div><div class="bottom"><div class="btn">Oui, annuler</div><div class="btn o">Non, garder mon trajet</div></div></div>`;
+const W4d=`${SB('6 h 47')}${HD({back:'Un problème ?',title:'Je ne me sens pas en sécurité'})}
+<div class="pad"><div>Restez dans un endroit où il y a du monde.</div>
+<div class="btn">${I('phone')}Appeler Ma sœur</div>
+<div class="btn o thick">${I('phone')}Appeler la police · 17</div>
+<div class="btn o">${I('share')}Envoyer mon trajet à Ma sœur</div></div>`;
+
+/* ---------- Données des écrans ---------- */
+const S={
+1:{main:[['1a','Accueil : trouver un trajet',W1a,7]],notes:[
+ [`Pensé pour dehors et pour un petit téléphone`,`360 dp de large, texte foncé sur fond clair, aucune carte : tout se lit en texte. La barre d'état rappelle le contexte d'Awa : réseau faible, batterie à 20 %.`,`E11 E15`,`V05 V06`,`Ctr`],
+ [`Progression visible`,`« Étape 1/3 », dans l'en-tête comme côté conducteur : réserver est un parcours linéaire court. Revenir en arrière garde tous les choix.`,`E24`,``,`H1 H3`],
+ [`Deux sens, aucune destination à taper`,`« Aller au campus » ou « Rentrer » : le campus est toujours à un bout du trajet. Le sens est choisi d'avance selon l'heure : l'aller le matin et le soir pour le lendemain, le retour à partir de midi (état 1b).`,`E01`,``,`Hick H2`],
+ [`Un repère pour le départ`,`Le dernier repère utilisé est déjà rempli ; il deviendra le point de rendez-vous. Les autres lieux déjà utilisés sont proposés juste en dessous : on reconnaît au lieu de taper une adresse.`,`E05 E26 E14`,`V22`,`H6 H2`],
+ [`Jour et heure en un toucher chacun`,`« Aujourd'hui » ou « Demain » en toutes lettres, trois créneaux autour de l'heure habituelle et « Autre heure ». Aucun clavier, aucun format à respecter.`,`E02 E14`,`V01 V03`,`Hick H5`],
+ [`Trajet habituel`,`« Refaire » relance la même recherche en un toucher.`,`E27`,`V30`,`H7`],
+ [`Un seul bouton principal, en bas`,`Pleine largeur, 52 dp de haut, dans le pied d'écran : la zone du pouce. Chemin le plus court : « Demain », « 6 h 30 », « Trouver un trajet », soit 3 touchers.`,`E01 E12`,``,`Fitts Une`]
+],states:[
+ ['1b',`Un trajet est déjà réservé`,`Une carte « Mon trajet » s'affiche en haut de l'accueil : un toucher pour y aller. À midi, le sens « Rentrer » est déjà choisi.`,`E07`,W1b],
+ ['1c',`Hors connexion`,`Un bandeau le dit en haut. Les choix restent remplis, la recherche partira au retour du réseau, et « Mon trajet » reste consultable.`,`E09 E15`,W1c]
+]},
+2:{main:[['2a','Liste des trajets',W2a,8],['2b','Fiche du trajet et paiement',W2b,5]],notes:[
+ [`La recherche reste rappelée`,`« Demain · vers 6 h 30 » et le trajet restent écrits en haut : rien à retenir d'un écran à l'autre. « Modifier » rouvre l'écran 1 avec les choix déjà remplis.`,`E24`,``,`Miller H3`],
+ [`Une phrase sur la participation`,`« Vous partagez l'essence du conducteur. Chaque montant est plafonné et ne change plus : ce n'est pas un taxi. »`,`E25`,`V18 V19`,`H10`],
+ [`Conductrice uniquement`,`Un interrupteur, désactivé par défaut, pour les étudiantes qui le souhaitent.`,`E28`,`V14`,`H7`],
+ [`Une liste courte, triée par heure`,`Les trajets qui passent entre 6 h 15 et 6 h 45, du plus tôt au plus tard. Pas de carte : la liste suffit et consomme peu de données.`,`E15`,`V04`,`Hick H8`],
+ [`Le montant en premier`,`Le montant est l'élément le plus gros de la carte, en haut à droite. C'est la somme qui sera payée, sans frais cachés.`,`E03`,`V23 V11`,`Hier`],
+ [`Les signes de confiance`,`Photo, prénom et badge « Étudiante vérifiée », le même badge que côté conducteur. L'icône est toujours suivie de son texte.`,`E04 E13`,`V13 V15`,`H2`],
+ [`Où et quand, en mots`,`« Passe à 6 h 20 · pharmacie du carrefour » : une heure et un repère, pas une adresse ni une carte.`,`E05`,`V22`,`H2`],
+ [`Le casque, écrit en clair`,`« Casque passager : oui » ou « non », sur chaque carte.`,`E18`,`V24 V12`,``],
+ [`Moto et plaque avant de réserver`,`La fiche ajoute la photo de la moto, sa couleur et sa plaque, regroupées avec le conducteur.`,`E04`,`V15`,`Prox`],
+ [`Payer : un choix, aucune saisie`,`Espèces, Orange Money ou Moov Money. Le destinataire et le montant viennent du trajet : aucun numéro ni montant à taper.`,`E06`,`V20`,`H5 Jakob`],
+ [`Quand et combien`,`« Vous payez 250 FCFA à l'arrivée. Rien si le trajet n'a pas lieu. »`,`E03 E21`,`V17`,`H10`],
+ [`Le numéro reste privé`,`« Votre numéro reste caché » : les appels et les SMS passent par un numéro masqué.`,`E20`,`V16`,``],
+ [`Le récapitulatif est sur le bouton`,`« Réserver · 250 FCFA » : le montant est relu au moment de s'engager. C'est la confirmation ciblée du cours, sans fenêtre de plus.`,`E03 E06 E12`,``,`Conf Fitts`]
+],states:[
+ ['2c',`Chargement`,`Au-delà d'une seconde : des cartes grises et « Recherche des trajets… ». Jamais une roue seule.`,`E15`,W2c],
+ ['2d',`Aucun trajet`,`L'écran propose une suite : une autre heure, un autre repère, ou « Me prévenir si un trajet apparaît ».`,`E23`,W2d],
+ ['2e',`Erreur de réseau`,`« La recherche n'a pas abouti. Vos choix sont gardés. » avec « Réessayer » et « Modifier la recherche ».`,`E15 E24`,W2e]
+]},
+3:{main:[['3a','Mon trajet, confirmé',W3a,10]],notes:[
+ [`Alerte, en haut à droite`,`Un toucher appelle le proche enregistré. Le bouton est placé loin du pouce pour éviter l'appui par erreur, et le téléphone affiche l'appel avant de le lancer.`,`E17`,`V25`,`Fitts H5`],
+ [`Où en est le trajet`,`Quatre étapes écrites : Demandé, Confirmé, En route, Arrivé. L'étape en cours se repère par sa forme et par son texte, pas seulement par une couleur.`,`E07`,`V09 V10`,`H1`],
+ [`Qui, où, quand, en gros`,`« Inès passe demain à 6 h 40 » et le point de rendez-vous : la réponse à « où et quand ? » sans rien chercher.`,`E05`,`V22`,`Hier Miller`],
+ [`Reconnaître la moto`,`Moto, couleur, plaque et badge « Étudiante vérifiée » restent affichés pour le moment du rendez-vous.`,`E04`,`V15`,``],
+ [`Le paiement, en une phrase`,`Montant, moyen et moment : « 250 FCFA en espèces, à l'arrivée ». Puis : « Rien si le trajet n'a pas lieu. »`,`E03 E06 E21`,`V17`,`H1`],
+ [`Rappel et casque`,`Le rappel part à 6 h 25 par notification et par SMS (état 3f). Il dit aussi si le conducteur a un casque pour l'étudiant.`,`E08 E19`,`V09 V12`,`H1`],
+ [`Joindre le conducteur`,`« Appeler » et « SMS » passent par un numéro masqué. Ils marchent sans internet.`,`E09 E20`,`V07 V16`,`Jakob`],
+ [`Prévenir un proche`,`Un toucher ouvre l'aperçu du message (conducteur, plaque, heure, repère) ; un second l'envoie au proche choisi, par SMS ou WhatsApp.`,`E16`,`V31 V13`,`Conf`],
+ [`Le secours sans connexion`,`Le code du trajet et deux SMS déjà écrits : « Confirmer » et « Annuler ». Il n'y a rien à taper, seulement à envoyer.`,`E09`,`V27 V04`,`H5`],
+ [`« Un problème ? » toujours en bas`,`Le bouton reste visible quel que soit le défilement : 2 touchers suffisent pour signaler un retard ou une absence.`,`E10 E12`,`V26`,`H3 Fitts`]
+],states:[
+ ['3b',`En attente du conducteur`,`« Demande envoyée, en attente d'Inès. » L'heure limite de réponse est écrite ; rien n'est payé tant que le trajet n'est pas confirmé.`,`E07 E21`,W3b],
+ ['3c',`Hors connexion`,`Le trajet reste affiché, avec l'heure des dernières informations. Appeler et SMS restent actifs.`,`E09 E15`,W3c],
+ ['3d',`Paiement en cours`,`Pour un paiement par mobile money, le bouton se bloque et dit « Ne renvoyez pas ». Impossible de payer deux fois.`,`E22 E06`,W3d],
+ ['3e',`Paiement passé`,`« Paiement passé : 250 FCFA à Inès, 7 h 02 », avec la référence. La suite logique est proposée : rentrer.`,`E22 E01`,W3e],
+ ['3f',`Rappel sur l'écran verrouillé`,`La notification de 6 h 25 donne l'heure, le repère et le casque, et ouvre « Mon trajet ». Le même texte part par SMS.`,`E08 E19`,W3f]
+]},
+4:{main:[['4a','Que se passe-t-il ?',W4a,7],['4b','Après « Inès n\u2019est pas venue »',W4b,3]],notes:[
+ [`Les mots des étudiants`,`Les boutons reprennent leurs phrases (« il est en retard », « il n'est pas venu ») avec le prénom du conducteur. Pas de « Signaler un incident ».`,`E10 E14`,`V26`,`H2`],
+ [`En retard`,`Propose d'appeler Inès, d'attendre encore ou d'annuler. Rien n'est payé si le trajet n'a pas lieu.`,`E10 E21`,`V26`,``],
+ [`Pas venu`,`Annule le trajet sans frais, enregistre l'absence et montre tout de suite d'autres trajets (4b).`,`E10 E21 E23`,`V26`,`H9`],
+ [`Changer l'heure ou le lieu`,`Rouvre la recherche avec les choix déjà remplis. Le conducteur est prévenu du changement.`,`E24`,``,`H3`],
+ [`Je ne me sens pas en sécurité`,`Mis à part par un cadre plus épais. Il donne en un toucher l'appel du proche ou de la police (état 4d).`,`E17`,`V25`,`Hier`],
+ [`Sans connexion`,`Ces choix partent alors par SMS, avec le code du trajet.`,`E09`,`V27`,``],
+ [`Annuler, à l'écart`,`En bas et en lien, loin des autres choix. Une confirmation ciblée le précède (état 4c).`,`E10`,``,`H5 Conf`],
+ [`Le résultat est dit clairement`,`« Trajet annulé. Vous ne payez rien. Inès est prévenue. »`,`E21`,`V17`,`H1 H9`],
+ [`Une suite tout de suite`,`Les trajets qui passent encore avant 7 h, réservables en un toucher avec le même moyen de paiement.`,`E23`,`V26`,`H9 H7`],
+ [`Être prévenu`,`Si aucun trajet ne convient : « Me prévenir si un trajet apparaît ».`,`E23`,``,`H7`]
+],states:[
+ ['4c',`Confirmer l'annulation`,`« Annuler le trajet de 6 h 40 ? Vous ne payez rien. » Chaque bouton dit ce qu'il fait : « Oui, annuler », « Non, garder mon trajet ».`,`E10`,W4c],
+ ['4d',`Je ne me sens pas en sécurité`,`Deux gros boutons : appeler le proche, appeler la police (17). Un troisième envoie le trajet au proche par SMS.`,`E17 E16`,W4d]
+]}
+};
+
+/* ---------- Rendu des écrans ---------- */
+for(const k of Object.keys(S)){
+ const s=S[k];
+ let from=0;
+ $('s'+k).innerHTML=s.main.map(([id,t,w,n])=>{const part=s.notes.slice(from,from+n);const start=from;from+=n;
+  return `<div class="sw"><figure class="wfc">${wf(w)}<figcaption>${id} · ${t}</figcaption></figure><ol class="notes">${part.map(([t,d,e,v,r],i)=>`<li><span class="n">${start+i+1}</span><div><b>${t}</b><p>${d}</p><div class="tg">${src(e)} ${src(v)} ${rules(r)}</div></div></li>`).join('')}</ol></div>`}).join('');
+ if(from!==s.notes.length)console.error('notes non affichées, écran '+k);
+ $('s'+k+'s').innerHTML=s.states.map(([id,t,d,e,w])=>`<figure class="st">${wf(w)}<figcaption><b>${id} · ${t}</b><p>${d}</p><div class="tg">${src(e)}</div></figcaption></figure>`).join('');
+}
+
+/* ---------- Inventaire ---------- */
+const inv=[
+ [`Trouver un trajet`,[
+  [`Sens du trajet`,`« Aller au campus », « Rentrer »`,`E01`,`À chaque recherche`,`Écran 1`],
+  [`Point de départ`,`« Départ », « Déjà utilisés »`,`E26`,`À chaque recherche`,`Écran 1`],
+  [`Jour et heure`,`« Aujourd'hui », « Demain », « 6 h 30 »`,`E02`,`À chaque recherche`,`Écran 1`],
+  [`Trajet habituel`,`« Refaire »`,`E27`,`Plusieurs fois par semaine`,`Écran 1`]]],
+ [`Choisir un conducteur`,[
+  [`Montant`,`« 250 FCFA »`,`E03`,`Critique`,`Écrans 2 et 3`],
+  [`Heure de passage et repère`,`« Passe à 6 h 40 », « Point de rendez-vous »`,`E05`,`Critique`,`Écrans 2 et 3`],
+  [`Signes de confiance`,`Badge « Étudiant vérifié », photo, moto, plaque`,`E04`,`Critique`,`Écran 2, fiche`],
+  [`Casque passager`,`« Casque passager : oui »`,`E18`,`Important`,`Écran 2`],
+  [`Explication du montant`,`« Vous partagez l'essence du conducteur »`,`E25`,`Une fois, puis au besoin`,`Écran 2`],
+  [`Filtre`,`« Conductrice uniquement »`,`E28`,`Selon la personne`,`Écran 2`]]],
+ [`Réserver et payer`,[
+  [`Moyen de paiement`,`« Espèces », « Orange Money », « Moov Money »`,`E06`,`Critique`,`Fiche (écran 2)`],
+  [`Si le trajet n'a pas lieu`,`« Rien si le trajet n'a pas lieu »`,`E21`,`Critique`,`Fiche, écran 3`],
+  [`Numéro personnel`,`« Votre numéro reste caché »`,`E20`,`Important`,`Fiche, écran 3`]]],
+ [`Suivre mon trajet`,[
+  [`Statut`,`« Demandé », « Confirmé », « En route », « Arrivé »`,`E07`,`En permanence`,`Écran 3`],
+  [`Rappel et casque`,`« Rappel à 6 h 25 »`,`E08 E19`,`À chaque trajet`,`Écran 3, notification, SMS`],
+  [`Joindre le conducteur`,`« Appeler Inès », « SMS »`,`E09 E20`,`Au besoin`,`Écran 3`],
+  [`Prévenir un proche`,`« Prévenir un proche »`,`E16`,`À chaque trajet`,`Écran 3`],
+  [`Secours sans connexion`,`« Code du trajet », « Confirmer par SMS »`,`E09`,`Au besoin`,`Écran 3`],
+  [`Paiement confirmé`,`« Paiement passé »`,`E22`,`Chaque paiement par mobile money`,`Écran 3`]]],
+ [`Réagir à un imprévu`,[
+  [`Retard ou absence`,`« Inès est en retard », « Inès n'est pas venue »`,`E10 E23`,`Rare mais critique`,`Écran 4`],
+  [`Correction`,`« Changer l'heure ou le lieu »`,`E24`,`Rare`,`Écran 4`],
+  [`Danger`,`« Alerte », « Je ne me sens pas en sécurité »`,`E17`,`Rare mais critique`,`Écran 3 (en haut), écran 4`],
+  [`Annulation`,`« Annuler mon trajet »`,`E10 E21`,`Rare`,`Écran 4`]]]
+];
+$('inv').innerHTML=inv.map(([g,rows])=>`<tr class="grp"><td colspan="5">${g}</td></tr>`+rows.map(([c,l,e,f,o])=>`<tr><td>${c}</td><td>${l}</td><td>${src(e)}</td><td>${f}</td><td>${o}</td></tr>`).join('')).join('');
+
+/* ---------- Arborescence ---------- */
+const node=(n)=>{const [label,tag,e,kids]=n;const t=tag?`<span class="ts${tag.startsWith('Feuille')?' k':''}">${tag}</span>`:'';return `<li${tag?' class="scr"':''}><span>${label}</span>${t}${e?`<span class="eids">${e}</span>`:''}${kids?`<ul>${kids.map(node).join('')}</ul>`:''}</li>`};
+const T1=['Trouver un trajet','Écran 1 · accueil','',[
+ ['Carte « Mon trajet », si un trajet est réservé','','E07'],
+ ['Aller au campus ou Rentrer','','E01'],
+ ['Départ, avec les lieux déjà utilisés','','E26'],
+ ['Quand : aujourd\'hui ou demain, et l\'heure','','E02'],
+ ['Trajet habituel : « Refaire »','','E27'],
+ ['Résultats','Écran 2','',[
+  ['Rappel de la recherche et « Modifier »','','E24'],
+  ['À quoi sert le montant','','E25'],
+  ['Conductrice uniquement','','E28'],
+  ['Liste : prix, heure, repère, confiance, casque','','E03 E04 E05 E18'],
+  ['Aucun trajet : une suite proposée','','E23'],
+  ['Fiche du trajet','Feuille','',[
+   ['Moto et plaque','','E04'],
+   ['Comment payez-vous ?','','E06'],
+   ['Quand, combien, rien si pas de trajet','','E03 E21'],
+   ['« Réserver · 250 FCFA », puis Mon trajet','','']]]]]]];
+const T2=['Mon trajet','Écran 3','',[
+ ['Statut : Demandé, Confirmé, En route, Arrivé','','E07'],
+ ['Qui, où, quand','','E04 E05'],
+ ['Vous payez, puis paiement passé','','E03 E21 E22'],
+ ['Rappel et casque','','E08 E19'],
+ ['Appeler ou SMS au conducteur','','E09 E20'],
+ ['Prévenir un proche','','E16'],
+ ['Sans connexion : code et SMS','','E09'],
+ ['Alerte : appel du proche','','E17'],
+ ['Un problème ?','Écran 4','',[
+  ['En retard','','E10'],
+  ['Pas venu, puis autres trajets','','E10 E21 E23'],
+  ['Changer l\'heure ou le lieu','','E24'],
+  ['Je ne me sens pas en sécurité','','E17'],
+  ['Annuler mon trajet','','E10']]]]];
+$('tree').innerHTML=`<div class="box"><h3>Branche 1 : trouver et réserver</h3><ul class="tree">${node(T1)}</ul></div>
+<div class="box"><h3>Branche 2 : vivre son trajet</h3><p style="margin-top:0;font-size:14px">S'ouvre directement quand un trajet est prévu.</p><ul class="tree">${node(T2)}</ul></div>
+</div><div class="box" style="margin-top:18px"><h3>Hors de l'appli, par choix</h3><p style="margin-top:0;font-size:14px">Écartées en Partie 1 (Won't), donc absentes de l'arborescence :</p><ul class="out"><li>Mon compte et mon profil (W1)</li><li>Notes des conducteurs (W2)</li><li>Paiement réel (W3)</li><li>Carte en direct du conducteur (W4)</li></ul><p style="font-size:14px">Trois actions passent par les applis du téléphone, car elles marchent sans internet : appeler, envoyer un SMS, prévenir un proche.</p></div>`;
+
+/* ---------- Navigation ---------- */
+const models=[
+ [`Écran d'accueil par tâches`,`<span class="ok">Oui : l'accueil</span>`,`Le produit a deux tâches principales : trouver un trajet et suivre le sien. L'accueil montre la recherche et, s'il existe, le trajet réservé.`],
+ [`Parcours linéaire par étapes`,`<span class="ok">Oui : réserver</span>`,`Trois étapes courtes (chercher, choisir, payer) avec la progression affichée. Le cours demande de prévoir le retour et l'enregistrement : les choix sont gardés.`],
+ [`Liste puis détail`,`<span class="ok">Oui : résultats et fiche</span>`,`On compare dans la liste, on vérifie la moto et la plaque dans la fiche. « Retour aux trajets » reste visible, comme le cours le demande.`],
+ [`Barre d'onglets en bas`,`Non`,`Elle n'aurait que deux destinations. Le cours la réserve à 3 à 5 sections de même importance.`],
+ [`Menu latéral`,`Non`,`Il cache le contenu et se découvre mal (K3), et le produit n'a pas de destinations secondaires (W1, W2).`]
+];
+$('models').innerHTML=models.map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('');
+const navrules=[
+ [`À l'ouverture, l'appli affiche « Mon trajet » si un trajet est prévu dans les 12 heures, sinon « Trouver un trajet ».`,`E07`],
+ [`Le bouton retour d'Android revient à l'étape précédente sans rien effacer.`,`E24`],
+ [`« Mon trajet » s'atteint en un toucher depuis l'accueil et depuis la notification de rappel.`,`E07 E08`],
+ [`« Un problème ? » n'existe que depuis un trajet réservé : il n'encombre pas la recherche.`,`E10`],
+ [`Appeler, SMS et Prévenir un proche ouvrent les applis du téléphone, qui marchent sans internet.`,`E09 E16`],
+ [`Aucune information indispensable n'est cachée derrière un menu, une carte ou une image.`,`E15`]
+];
+$('navrules').innerHTML=navrules.map(([t,e])=>`<li>${t} ${src(e)}</li>`).join('');
+const paths=[
+ [`T1`,`Accueil : Demain → 6 h 30 → Trouver un trajet`,3,`E01 : 3 au plus`],
+ [`T1`,`Résultats : Voir et réserver → Espèces → Réserver · 250 FCFA`,3,`6 en tout pour réserver`],
+ [`—`,`Accueil : Refaire (trajet habituel)`,1,`E27 : 1`],
+ [`T3`,`Mon trajet : Prévenir un proche → Envoyer`,2,`E16 : 2 au plus`],
+ [`T4`,`Mon trajet : Un problème ? → Inès n'est pas venue`,2,`E10 : 2 au plus`],
+ [`—`,`Mon trajet : Alerte`,1,`E17 : 1`],
+ [`T5`,`Mon trajet hors connexion : Confirmer par SMS → Envoyer`,2,`E09 : aucune saisie`]
+];
+$('paths').innerHTML=paths.map(([t,c,n,l])=>`<tr><td class="id">${t}</td><td>${c}</td><td><b>${n}</b></td><td>${l}</td></tr>`).join('');
+
+/* ---------- Erreurs ---------- */
+const errs=[
+ [`Envoyer l'argent au mauvais numéro ou le mauvais montant`,`V20`,`Aucun champ à remplir : le destinataire et le montant viennent du trajet`,`Le bouton relit le montant : « Réserver · 250 FCFA »`,`« Paiement refusé : solde insuffisant. Rien n'est parti. »`,`Payer en espèces ou réessayer`,`E06`],
+ [`Payer deux fois`,`V21`,`Le bouton se bloque pendant l'envoi : « Ne renvoyez pas »`,`L'appli attend la réponse de l'opérateur`,`« Paiement passé », avec l'heure et la référence`,`Un doublon éventuel est signalé et remboursé`,`E22`],
+ [`Se tromper de jour ou d'heure`,`V03`,`« Aujourd'hui » et « Demain » en toutes lettres, créneaux à toucher`,`Le jour et l'heure restent écrits en haut des résultats`,`Le rappel de 6 h 25 redit l'heure de passage`,`« Modifier » ou « Changer l'heure ou le lieu », choix gardés`,`E02 E24`],
+ [`Le conducteur ne vient pas`,`V09 V26`,`Statut « En route » et rappel avant l'heure`,`5 minutes après l'heure de passage, l'appli demande si le conducteur est là`,`« Inès n'est pas venue », en 2 touchers`,`Annulation sans frais et autres trajets tout de suite`,`E07 E10 E21 E23`],
+ [`Perdre la connexion`,`V27`,`Le trajet est enregistré sur le téléphone`,`Bandeau « Hors connexion » avec l'heure des informations`,`Les actions en ligne sont remplacées par l'appel et le SMS`,`SMS déjà écrits avec le code du trajet`,`E09 E15`],
+ [`Annuler par erreur`,``,`« Annuler mon trajet » est à l'écart des autres choix, en bas`,`Confirmation ciblée : « Annuler le trajet de 6 h 40 ? »`,`« Non, garder mon trajet » est aussi visible que « Oui, annuler »`,`Le message final propose d'autres trajets à la même heure`,`E10`]
+];
+$('errs').innerHTML=errs.map(([r,v,a,b,c,d,e])=>`<tr><td><b>${r}</b><div class="tg" style="margin-top:4px">${src(v)} ${src(e)}</div></td><td>${a}</td><td>${b}</td><td>${c}</td><td>${d}</td></tr>`).join('');
+const delays=[
+ [`0,1 s`,`L'effet paraît instantané`,`Toucher une puce ou un bouton : il change d'aspect tout de suite, sans indicateur.`],
+ [`1 s`,`L'attente se remarque`,`Recherche : cartes grises et « Recherche des trajets… » (2c).`],
+ [`10 s`,`L'attention décroche`,`Un message honnête et une sortie : « La recherche n'a pas abouti. Vos choix sont gardés. » (2e). Pour un paiement : « Ne renvoyez pas », et le SMS de l'opérateur confirme (3d).`]
+];
+$('delays').innerHTML=delays.map(([a,b,c])=>`<tr><td class="id">${a}</td><td>${b}</td><td>${c}</td></tr>`).join('');
+
+/* ---------- Traçabilité ---------- */
+const EX=[['E01','Trouver un trajet en 3 actions au plus'],['E02','Choisir le jour et l\'heure, y compris demain'],['E03','Montant total visible avant de réserver, sans changement'],['E04','Identifier le conducteur'],['E05','Repère connu et heure de passage'],['E06','Ni mauvais destinataire, ni mauvais montant'],['E07','État du trajet toujours visible'],['E08','Rappel avant l\'heure de passage'],['E09','Sans connexion : joindre, confirmer, annuler'],['E10','Signaler ou annuler en 2 actions au plus'],['E11','Contrastes 4,5:1 et 3:1'],['E12','Actions principales de 48 dp, au pouce'],['E13','Chaque icône a un libellé'],['E14','Français simple, mots du lexique'],['E15','Petit écran, connexion lente, rien que dans une carte'],['E16','Prévenir un proche en 2 actions'],['E17','Proche ou secours en 1 action'],['E18','Casque passager connu avant de réserver'],['E19','Rappel du casque'],['E20','Numéro personnel caché'],['E21','Rien à payer si le trajet n\'a pas lieu'],['E22','Paiement mobile money clairement confirmé'],['E23','Aucun trajet : une suite proposée'],['E24','Corriger l\'heure ou le lieu sans recommencer'],['E25','Phrase sur la participation'],['E26','Lieux déjà utilisés proposés'],['E27','Refaire un trajet habituel en 1 action'],['E28','Conductrice uniquement']];
+const where={};
+for(const k of Object.keys(S)){
+ S[k].notes.forEach((n,i)=>n[2].split(' ').forEach(e=>(where[e]??=[]).push(`${k}.${i+1}`)));
+ S[k].states.forEach(s=>s[3].split(' ').forEach(e=>(where[e]??=[]).push(s[0])));
+}
+const pri=id=>{const n=+id.slice(1);return n<=15?'Must':n<=25?'Should':'Could'};
+const covered=EX.filter(([id])=>where[id]).length;
+$('mx').innerHTML=EX.map(([id,t])=>{const w=where[id]||[];const scr=[...new Set(w.map(x=>x[0]))].sort().join(', ');return `<tr><td class="id">${id}</td><td>${t}</td><td>${pri(id)}</td><td>${scr||'—'}</td><td>${w.join(' · ')||'<b>non placée</b>'}</td></tr>`}).join('');
+$('trh').textContent=covered===EX.length?`Les ${EX.length} exigences ont toutes leur place dans les écrans`:`${covered} exigences sur ${EX.length} ont leur place dans les écrans`;
+
+/* ---------- Chiffres clés ---------- */
+const nStates=Object.values(S).reduce((a,s)=>a+s.states.length,0);
+$('kpi').innerHTML=[[`4`,`écrans, plus la fiche de réservation`],[nStates,`états dessinés : chargement, aucun trajet, hors connexion, erreur, paiement…`],[`3`,`touchers pour trouver un trajet, 6 pour le réserver`],[`${covered}/${EX.length}`,`exigences placées dans les écrans`]].map(([a,b])=>`<div><strong>${a}</strong>${b}</div>`).join('');
+}
+</script>
+</body>
+</html>
