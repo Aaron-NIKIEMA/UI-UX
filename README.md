@@ -23,7 +23,7 @@ Le prototype tient en 4 écrans :
 | 1 | Cadrage, méthode, besoins, contraintes, personas, parcours, exigences priorisées | Fait |
 | Annexe A | Guide d'entretien, recrutement anonymisé, réponses, verbatims, synthèse | Fait |
 | 2 | Arborescence, navigation, wireframes annotés des 4 écrans et de leurs états | Fait |
-| 3 | Prototype Figma documenté : composants, contrastes, navigation | Figma fait (design system, 4 écrans, prototype cliquable) ; texte 3.1 à 3.5 à écrire |
+| 3 | Prototype Figma documenté : composants, contrastes, navigation | Figma fait ; 3.3 et 3.4 écrites ; 3.1, 3.2 et 3.5 à écrire |
 | 4 | Protocole de test, rapport (5 testeurs, SUS) et plan d'amélioration | Protocole prêt, résultats après les séances |
 | Annexe B | Fiches d'observation, une par testeur (U1 à U5) | Prêt à imprimer |
 | Dossier | Page de titre, sommaire, assemblage final | À venir |
@@ -34,6 +34,7 @@ Le prototype tient en 4 écrans :
 livrables/
 ├── Partie1_Cadrage_besoins_exigences.pdf   # Partie 1 (13 pages)
 ├── Partie2_Architecture_wireframes.pdf     # Partie 2 (21 pages)
+├── Partie3_Prototype_documente.pdf         # Partie 3, sections 3.3 et 3.4 (11 pages)
 ├── Partie4_Tests_amelioration.pdf          # Partie 4 (12 pages)
 ├── AnnexeA_Guide_entretien_reponses.pdf    # Annexe A (13 pages)
 └── AnnexeB_Fiches_observation.pdf          # Annexe B (11 pages)
@@ -47,16 +48,19 @@ Un PDF par partie pour l'instant. À la fin, tout est assemblé en un seul dossi
 
 - Partie 1 : recherche utilisateur (besoins, personas, exigences)
 - Partie 2 : organisation de l'appli et les 4 écrans dessinés en gris (wireframes)
-- Partie 3, Figma : design system, les 4 écrans en couleur et le prototype cliquable (boutons à 48 px minimum, recherche sans trajet reliée à la liste, appel et SMS à Inès simulés)
+- Partie 3, Figma : design system, les 4 écrans en couleur et le prototype cliquable (boutons à 48 px minimum, tous les boutons des tâches T1 à T5 reliés, appels et SMS simulés)
+- Partie 3, texte : 3.3 (les 15 composants et les 11 règles) et 3.4 (contrastes, cibles, tailles de texte et navigation, mesurés sur tout le prototype)
 - Partie 4 : comment on va tester (les résultats viendront après les tests)
 - Annexe A : guide d'entretien
 - Annexe B : fiches à remplir pendant les tests
 
 ### Ce qu'il reste à faire
 
-**Personne 1 : sections 3.3 et 3.4**
+**Personne 1 : Figma, avant le test à blanc**
 
-- Écrire 3.3 (composants et règles) et 3.4 (contrastes et accessibilité, à partir de la page 3.4 du Figma).
+- Relire 3.3 et 3.4 et dire ce qui ne va pas.
+- Passer « Prévenir un proche » et « Voir mon trajet » de 48-50 px à 52 px, comme les autres boutons bleus (voir 3.4).
+- Partager le prototype en lecture (« Toute personne disposant du lien ») et envoyer le lien à la personne 3 : il doit figurer dans le dossier.
 
 **Personne 2 : sections 3.1, 3.2 et 3.5**
 
