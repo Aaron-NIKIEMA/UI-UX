@@ -47,18 +47,15 @@ Un PDF par partie pour l'instant. À la fin, tout est assemblé en un seul dossi
 
 - Partie 1 : recherche utilisateur (besoins, personas, exigences)
 - Partie 2 : organisation de l'appli et les 4 écrans dessinés en gris (wireframes)
-- Partie 3, Figma : design system, les 4 écrans en couleur et le prototype cliquable
+- Partie 3, Figma : design system, les 4 écrans en couleur et le prototype cliquable (boutons à 48 px minimum, recherche sans trajet reliée à la liste, appel et SMS à Inès simulés)
 - Partie 4 : comment on va tester (les résultats viendront après les tests)
 - Annexe A : guide d'entretien
 - Annexe B : fiches à remplir pendant les tests
 
 ### Ce qu'il reste à faire
 
-**Personne 1 : Figma et sections 3.3 et 3.4**
+**Personne 1 : sections 3.3 et 3.4**
 
-- Agrandir à 48 px la zone cliquable des petits boutons : « Alerte », liens retour, « Retour aux trajets », « Modifier ».
-- « Demain » + « 7 h 00 » : envoyer vers l'écran « 2d · Aucun trajet » plutôt que vers « Aucun trajet simulé », et relier ses boutons « Voir ».
-- Écran « Mon trajet » hors connexion : faire réagir « Appeler Inès » (appel simulé), car T5 l'accepte comme réussite.
 - Écrire 3.3 (composants et règles) et 3.4 (contrastes et accessibilité, à partir de la page 3.4 du Figma).
 
 **Personne 2 : sections 3.1, 3.2 et 3.5**
