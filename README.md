@@ -23,7 +23,7 @@ Le prototype tient en 4 écrans :
 | 1 | Cadrage, méthode, besoins, contraintes, personas, parcours, exigences priorisées | Fait |
 | Annexe A | Guide d'entretien, recrutement anonymisé, réponses, verbatims, synthèse | Fait |
 | 2 | Arborescence, navigation, wireframes annotés des 4 écrans et de leurs états | Fait |
-| 3 | Prototype Figma documenté : composants, contrastes, navigation | À venir |
+| 3 | Prototype Figma documenté : composants, contrastes, navigation | Figma fait (design system, 4 écrans, prototype cliquable) ; texte 3.1 à 3.5 à écrire |
 | 4 | Protocole de test, rapport (5 testeurs, SUS) et plan d'amélioration | Protocole prêt, résultats après les séances |
 | Annexe B | Fiches d'observation, une par testeur (U1 à U5) | Prêt à imprimer |
 | Dossier | Page de titre, sommaire, assemblage final | À venir |
@@ -43,43 +43,39 @@ Un PDF par partie pour l'instant. À la fin, tout est assemblé en un seul dossi
 
 ## Répartition
 
-Les Parties 1 et 2 et l'annexe A sont faites : elles comptent dans la part de la personne 3. Les deux autres membres choisissent entre eux les rôles 1 et 2.
+### Ce qui est fait
 
-### Personne 1 : design system et écrans 3 et 4
+- Partie 1 : recherche utilisateur (besoins, personas, exigences)
+- Partie 2 : organisation de l'appli et les 4 écrans dessinés en gris (wireframes)
+- Partie 3, Figma : design system, les 4 écrans en couleur et le prototype cliquable
+- Partie 4 : comment on va tester (les résultats viendront après les tests)
+- Annexe A : guide d'entretien
+- Annexe B : fiches à remplir pendant les tests
 
-- Figma : copier la page « 01 - Design System » du groupe de 4 sans toucher aux 10 composants communs.
-- Figma : créer les composants passager (C11 et suivants : carte trajet, statut en étapes, feuille, choix de paiement, champ repère, sens aller/retour, rappel), chacun avec ses états (repos, actif, désactivé, chargement, succès, erreur).
-- Figma : écrans 3 et 4 en haute fidélité, avec leurs états.
-- Dossier : 3.3 (catalogue des composants et règles d'usage) et 3.4 (contrastes et zones tactiles).
-- Interlocuteur du groupe de 4 pour les points communs.
+### Ce qu'il reste à faire
 
-### Personne 2 : écrans 1 et 2, puis prototype
+**Personne 1 : Figma et sections 3.3 et 3.4**
 
-- Figma : écrans 1 et 2 en haute fidélité (recherche, liste des conducteurs, fiche, récapitulatif), avec leurs états.
-- Figma : prototype relié selon le schéma de navigation de la Partie 2, avec T1 à T5 jouables de bout en bout (T5 hors connexion).
-- Dossier : 3.1 (parcours couverts), 3.2 (choix d'interface reliés aux exigences) et 3.5 (écrans annotés).
+- Agrandir à 48 px la zone cliquable des petits boutons : « Alerte », liens retour, « Retour aux trajets », « Modifier ».
+- « Demain » + « 7 h 00 » : envoyer vers l'écran « 2d · Aucun trajet » plutôt que vers « Aucun trajet simulé », et relier ses boutons « Voir ».
+- Écran « Mon trajet » hors connexion : faire réagir « Appeler Inès » (appel simulé), car T5 l'accepte comme réussite.
+- Écrire 3.3 (composants et règles) et 3.4 (contrastes et accessibilité, à partir de la page 3.4 du Figma).
 
-### Personne 3 : tests et dossier
+**Personne 2 : sections 3.1, 3.2 et 3.5**
 
-- Fait : Parties 1 et 2, annexe A, protocole de test (4.1 à 4.9), fiches d'observation (annexe B).
-- Recruter 5 étudiants (U1 à U5), faire un test à blanc, puis animer les 5 séances.
-- Dossier : 4.10 à 4.12 (résultats, problèmes, plan d'amélioration).
-- Tenir le journal de projet : qui fait quoi, décisions, retours en arrière.
-- Assembler le dossier final en un seul PDF : couverture, sommaire, parties 1 à 4, annexes.
+- 3.1 : les parcours couverts par le prototype.
+- 3.2 : pourquoi ces choix, reliés aux exigences de la Partie 1.
+- 3.5 : les écrans annotés.
 
-### Ensemble
+**Personne 3 : tests et dossier**
 
-- Relire les Parties 1 et 2.
-- Faire valider par le groupe de 4 les points communs : choix Orange Money, Moov Money ou Espèces côté passager (« Mobile Money » côté conducteur), flux demande puis acceptation, motifs de signalement en miroir, bouton rouge « Urgence ».
-- Séances de test : la personne 3 anime, la personne 1 ou 2 observe.
-- Préparer l'oral.
+- Test à blanc, puis 5 séances avec 5 étudiants (U1 à U5).
+- Remplir 4.10 à 4.12 : résultats, problèmes, plan d'amélioration.
+- Journal de projet, page de titre, sommaire, assemblage du PDF final.
 
-### Qui attend quoi
+**Ensemble** : relire tout le dossier (chacun doit pouvoir l'expliquer en entier), valider les points communs avec le groupe de 4, préparer l'oral.
 
-- La personne 1 livre d'abord les composants : la personne 2 en a besoin pour ses écrans.
-- Le test à blanc commence quand le prototype de la personne 2 est prêt.
-- Les personnes 1 et 2 remettent leur texte et les exports de leurs écrans à la personne 3, qui les met à la charte du dossier.
-- Une branche par personne ; un autre membre relit avant le passage sur `main`.
+Les personnes 1 et 2 envoient leur texte (Word ou Google Docs) et leurs captures Figma à la personne 3, qui met tout dans le PDF final.
 
 ## Partie 1 en chiffres
 
