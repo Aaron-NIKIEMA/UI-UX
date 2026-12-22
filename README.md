@@ -34,6 +34,7 @@ Le prototype tient en 4 écrans :
 ```
 livrables/
 ├── Dossier_Groupe3_Passager_etudiant.pdf   # Le dossier complet à rendre (102 pages)
+├── Rapport_Covoiturage_passager_etudiant.pdf  # Rapport de projet en LaTeX (38 pages)
 ├── Partie1_Cadrage_besoins_exigences.pdf   # Partie 1 (13 pages)
 ├── Partie2_Architecture_wireframes.pdf     # Partie 2 (21 pages)
 ├── Partie3_Prototype_documente.pdf         # Partie 3 (21 pages)

@@ -28,3 +28,6 @@ livrables/img/
 
 # Scripts de génération des PDF, gardés en local
 outils/
+
+# Sources LaTeX du rapport, gardées en local
+rapport_latex/
