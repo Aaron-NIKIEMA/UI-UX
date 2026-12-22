@@ -25,3 +25,6 @@ desktop.ini
 
 # Images des sources HTML, gardées en local
 livrables/img/
+
+# Scripts de génération des PDF, gardés en local
+outils/
